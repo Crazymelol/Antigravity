@@ -62,6 +62,29 @@ export function resampleTake(frames, length = 60) {
     return out;
 }
 
+// Index pairs to swap when mirroring a take left-to-right.
+const MIRROR_PAIRS = [
+    ['leftKnee', 'rightKnee'],
+    ['leftHip', 'rightHip'],
+    ['leftElbow', 'rightElbow'],
+    ['leftShoulder', 'rightShoulder'],
+].map(([a, b]) => [TRACKED_ANGLES.indexOf(a), TRACKED_ANGLES.indexOf(b)]);
+
+/**
+ * Mirrors a take, swapping left and right joints. Lets a left-handed athlete be
+ * scored against a right-handed reference model without a separate recording.
+ */
+export function mirrorFrames(frames) {
+    return frames.map((f) => {
+        const out = f.slice();
+        MIRROR_PAIRS.forEach(([a, b]) => {
+            out[a] = f[b];
+            out[b] = f[a];
+        });
+        return out;
+    });
+}
+
 /** Mean absolute angle difference between two frames, in degrees. */
 function frameDistance(a, b) {
     let sum = 0;
@@ -132,9 +155,16 @@ export function compareToPrototype(prototype, attemptFrames) {
     if (!reference?.length || usable.length < MIN_TAKE_FRAMES) {
         return { ok: false, reason: 'Not enough clean frames — keep the whole body in shot for the full movement.' };
     }
-    const attempt = resampleTake(usable, 60);
+    const direct = resampleTake(usable, 60);
 
-    const { cost, path } = dtw(reference, attempt);
+    // A left-handed athlete mirrors a right-handed model. Score both ways and
+    // keep the better match rather than penalising the stance.
+    const mirrored = mirrorFrames(direct);
+    const runDirect = dtw(reference, direct);
+    const runMirrored = dtw(reference, mirrored);
+    const useMirror = runMirrored.cost < runDirect.cost;
+    const attempt = useMirror ? mirrored : direct;
+    const { cost, path } = useMirror ? runMirrored : runDirect;
 
     // Per-joint error accumulated over the aligned frame pairs.
     const sums = new Array(TRACKED_ANGLES.length).fill(0);
@@ -177,13 +207,20 @@ export function compareToPrototype(prototype, attemptFrames) {
 
     const tempoRatio = Number((usable.length / (prototype.sourceFrameCount || usable.length)).toFixed(2));
 
+    // A single badly-wrong joint should not be averaged away by eight correct
+    // ones, so the headline score blends the overall match with the worst joint.
+    const overallScore = errorToScore(cost);
+    const worstJointScore = joints.length ? joints[0].score : 0;
+
     return {
         ok: true,
-        score: errorToScore(cost),
+        score: Math.round(overallScore * 0.6 + worstJointScore * 0.4),
+        overallScore,
         meanError: Number(cost.toFixed(1)),
         joints,
         timeline,
         tempoRatio,
+        mirrored: useMirror,
         worstJoint: joints[0],
         frameCount: usable.length,
     };
@@ -234,6 +271,56 @@ export function savePrototype({ name, movementId, frames }) {
     };
     const list = [prototype, ...loadPrototypes()];
     persist(list);
+    return prototype;
+}
+
+/** Serialises a prototype so a "perfect model" can be shared between clubs. */
+export function exportPrototype(prototype) {
+    return JSON.stringify({
+        format: 'antigravity.movementPrototype',
+        version: 1,
+        prototype: {
+            name: prototype.name,
+            movementId: prototype.movementId,
+            note: prototype.note || null,
+            sourceFrameCount: prototype.sourceFrameCount,
+            angles: TRACKED_ANGLES,
+            frames: prototype.frames,
+        },
+    }, null, 2);
+}
+
+/** Reads a prototype exported by `exportPrototype` and stores it locally. */
+export function importPrototype(json) {
+    let parsed;
+    try {
+        parsed = JSON.parse(json);
+    } catch {
+        throw new Error('That file is not valid JSON.');
+    }
+    if (parsed?.format !== 'antigravity.movementPrototype') {
+        throw new Error('That file is not a movement prototype export.');
+    }
+    const p = parsed.prototype || {};
+    // Reject exports whose angle vector does not line up with this build's.
+    if (Array.isArray(p.angles) && p.angles.join(',') !== TRACKED_ANGLES.join(',')) {
+        throw new Error('This export tracks a different set of joints and cannot be compared.');
+    }
+    const frames = cleanTake(p.frames);
+    if (frames.length < MIN_TAKE_FRAMES) {
+        throw new Error('This export has too few usable frames.');
+    }
+    const prototype = {
+        id: `${p.movementId || 'imported'}-${Date.now()}`,
+        name: p.name || 'Imported model',
+        note: p.note || null,
+        movementId: p.movementId,
+        source: 'imported',
+        createdAt: new Date().toISOString(),
+        sourceFrameCount: p.sourceFrameCount || frames.length,
+        frames: resampleTake(frames, 60),
+    };
+    persist([prototype, ...loadPrototypes()]);
     return prototype;
 }
 

@@ -2,18 +2,21 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FilesetResolver, PoseLandmarker, DrawingUtils } from '@mediapipe/tasks-vision';
 import {
     Activity, Camera, CameraOff, Upload, AlertTriangle, CheckCircle2, Loader2,
-    Circle, Square, Star, Trash2, GitCompare,
+    Circle, Square, Star, Trash2, GitCompare, Download, FileUp, Sparkles,
 } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
 import { clsx } from 'clsx';
 import {
     compareToPrototype,
     deletePrototype,
+    exportPrototype,
     framesVector,
+    importPrototype,
     loadPrototypes,
     savePrototype,
     tempoNote,
 } from '../lib/movementCompare';
+import { builtinPrototypes } from '../lib/referenceModels';
 import {
     MOVEMENTS,
     POSE_CONNECTIONS,
@@ -60,7 +63,11 @@ const MovementAnalysis = () => {
     const [selectedPrototypeId, setSelectedPrototypeId] = useState(null);
     const [comparison, setComparison] = useState(null);
 
-    const movementPrototypes = prototypes.filter((p) => p.movementId === movementId);
+    const BUILTIN = builtinPrototypes();
+    const movementPrototypes = [
+        ...BUILTIN.filter((p) => p.movementId === movementId),
+        ...prototypes.filter((p) => p.movementId === movementId),
+    ];
     const selectedPrototype =
         movementPrototypes.find((p) => p.id === selectedPrototypeId) || movementPrototypes[0] || null;
 
@@ -112,6 +119,31 @@ const MovementAnalysis = () => {
         } catch (e) {
             setError(e?.message || 'Could not finish the recording.');
         }
+    };
+
+    const handleImport = async (event) => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (!file) return;
+        try {
+            const imported = importPrototype(await file.text());
+            setPrototypes(loadPrototypes());
+            setSelectedPrototypeId(imported.id);
+            setComparison(null);
+            setError(null);
+        } catch (e) {
+            setError(e?.message || 'Could not import that model.');
+        }
+    };
+
+    const handleExport = (prototype) => {
+        const blob = new Blob([exportPrototype(prototype)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${prototype.movementId}-model.json`;
+        a.click();
+        URL.revokeObjectURL(url);
     };
 
     const removePrototype = useCallback((id) => {
@@ -415,6 +447,10 @@ const MovementAnalysis = () => {
                                     >
                                         <Star className="w-4 h-4" /> Record prototype
                                     </button>
+                                    <label className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer text-sm">
+                                        <FileUp className="w-4 h-4" /> Import model
+                                        <input type="file" accept="application/json,.json" className="hidden" onChange={handleImport} />
+                                    </label>
                                     <button
                                         onClick={() => startRecording('attempt')}
                                         disabled={!source || !selectedPrototype}
@@ -436,8 +472,7 @@ const MovementAnalysis = () => {
 
                         {!recording && movementPrototypes.length === 0 && (
                             <p className="mt-3 text-sm text-slate-500">
-                                No prototype saved for {movement.name} yet. Record the movement done correctly once —
-                                every later attempt is scored against it.
+                                No reference available for {movement.name}. Record one, or import a model file.
                             </p>
                         )}
 
@@ -458,16 +493,42 @@ const MovementAnalysis = () => {
                                         onClick={() => setSelectedPrototypeId(p.id)}
                                     >
                                         <div className="min-w-0">
-                                            <div className="text-sm font-medium text-slate-700 truncate">{p.name}</div>
-                                            <div className="text-xs text-slate-400">{p.sourceFrameCount} frames captured</div>
+                                            <div className="text-sm font-medium text-slate-700 truncate flex items-center gap-2">
+                                                {p.source === 'builtin' && <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />}
+                                                {p.name}
+                                                {p.source === 'builtin' && (
+                                                    <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-700">
+                                                        MODEL
+                                                    </span>
+                                                )}
+                                                {p.source === 'imported' && (
+                                                    <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-100 text-sky-700">
+                                                        IMPORTED
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <div className="text-xs text-slate-400 truncate">
+                                                {p.note || `${p.sourceFrameCount} frames captured`}
+                                            </div>
                                         </div>
-                                        <button
-                                            onClick={(e) => { e.stopPropagation(); removePrototype(p.id); }}
-                                            className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50"
-                                            aria-label="Delete prototype"
-                                        >
-                                            <Trash2 className="w-4 h-4" />
-                                        </button>
+                                        <div className="flex items-center gap-1 shrink-0">
+                                            <button
+                                                onClick={(e) => { e.stopPropagation(); handleExport(p); }}
+                                                className="p-1.5 rounded-md text-slate-400 hover:text-indigo-600 hover:bg-indigo-50"
+                                                aria-label="Export model"
+                                            >
+                                                <Download className="w-4 h-4" />
+                                            </button>
+                                            {p.source !== 'builtin' && (
+                                                <button
+                                                    onClick={(e) => { e.stopPropagation(); removePrototype(p.id); }}
+                                                    className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                                                    aria-label="Delete prototype"
+                                                >
+                                                    <Trash2 className="w-4 h-4" />
+                                                </button>
+                                            )}
+                                        </div>
                                     </div>
                                 ))}
                             </div>
@@ -484,6 +545,7 @@ const MovementAnalysis = () => {
                                     </div>
                                     <div className="text-sm text-slate-500 pb-1">
                                         mean deviation {comparison.meanError}° · {tempoNote(comparison.tempoRatio)}
+                                        {comparison.mirrored && ' · matched as a mirrored (opposite-handed) stance'}
                                     </div>
                                 </div>
 
