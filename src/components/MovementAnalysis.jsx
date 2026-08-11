@@ -43,7 +43,7 @@ const VERDICT_STYLES = {
     unknown: { label: 'No athlete detected', className: 'bg-slate-100 text-slate-500 border-slate-200' },
 };
 
-const MovementAnalysis = () => {
+const MovementAnalysis = ({ standalone = false }) => {
     const videoRef = useRef(null);
     const canvasRef = useRef(null);
     const landmarkerRef = useRef(null);
@@ -408,7 +408,7 @@ const MovementAnalysis = () => {
     const verdictStyle = VERDICT_STYLES[verdict] || VERDICT_STYLES.unknown;
 
     return (
-        <div className="p-6 space-y-6">
+        <div className={clsx('p-6 space-y-6', standalone && 'min-h-screen bg-slate-50 max-w-6xl mx-auto')}>
             <div className="flex items-start justify-between gap-4 flex-wrap">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">

@@ -36,6 +36,11 @@ function AppRoutes() {
     <Routes>
       <Route path="/login" element={<Login />} />
 
+      {/* Movement Analysis runs entirely on-device and reads no club data, so it
+          is reachable without signing in. This is the link to use for testing in
+          the hall, and for showing the tool to someone outside the club. */}
+      <Route path="/analyze" element={<MovementAnalysis standalone />} />
+
       {/* Parent Routes */}
       <Route path="/parent" element={
         <ProtectedRoute>
