@@ -18,6 +18,7 @@ import AthleteSchedule from './components/AthleteSchedule';
 import BadgeGenerator from './components/BadgeGenerator';
 import StripView from './components/StripView';
 import Rankings from './components/Rankings';
+import MovementAnalysis from './components/MovementAnalysis';
 
 const ProtectedRoute = ({ children }) => {
   const { currentUser } = useApp();
@@ -70,6 +71,7 @@ function AppRoutes() {
         <Route path="badges" element={<BadgeGenerator />} />
         <Route path="strips" element={<StripView />} />
         <Route path="rankings" element={<Rankings />} />
+        <Route path="movement" element={<MovementAnalysis />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
