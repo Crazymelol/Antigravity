@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">En Garde</string>
+    <string name="title_activity_main">En Garde</string>
+    <string name="package_name">club.antigravity.engarde</string>
+    <string name="custom_url_scheme">club.antigravity.engarde</string>
+</resources>

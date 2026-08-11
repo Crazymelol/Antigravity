@@ -1,0 +1,14 @@
+{
+  "appId": "club.antigravity.engarde",
+  "appName": "En Garde",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0f172a"
+    }
+  }
+}

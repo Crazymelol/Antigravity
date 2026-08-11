@@ -38,3 +38,13 @@ coverage/
 
 # Vercel
 .vercel
+
+# MediaPipe runtime + model, staged by scripts/fetch-mediapipe-assets.mjs
+public/mediapipe/
+
+# Capacitor / Android build output
+android/app/build/
+android/build/
+android/.gradle/
+android/app/src/main/assets/public/
+android/local.properties

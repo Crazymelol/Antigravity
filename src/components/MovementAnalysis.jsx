@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FilesetResolver, PoseLandmarker, DrawingUtils } from '@mediapipe/tasks-vision';
 import {
     Activity, Camera, CameraOff, Upload, AlertTriangle, CheckCircle2, Loader2,
-    Circle, Square, Star, Trash2, GitCompare, Download, FileUp, Sparkles, FileVideo, Play,
+    Circle, Square, Star, Trash2, GitCompare, Download, FileUp, Sparkles, FileVideo, Play, SwitchCamera,
 } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
 import { clsx } from 'clsx';
@@ -27,9 +27,14 @@ import {
     statusColor,
 } from '../lib/poseAnalysis';
 
-const WASM_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.0.1/wasm';
-const MODEL_URL =
-    'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task';
+// Runtime and model are bundled rather than fetched from a CDN, so the app
+// works offline — a hard requirement inside the Android WebView, where a
+// training hall often has no usable signal.
+const WASM_BASE = `${import.meta.env.BASE_URL}mediapipe/wasm`;
+const MODEL_URL = `${import.meta.env.BASE_URL}mediapipe/pose_landmarker_lite.task`;
+
+// The lite model is the mobile-friendly trade-off: roughly half the size and
+// noticeably faster on a phone CPU than the full model, at some accuracy cost.
 
 const VERDICT_STYLES = {
     correct: { label: 'Correct', className: 'bg-emerald-100 text-emerald-700 border-emerald-200' },
@@ -54,6 +59,8 @@ const MovementAnalysis = () => {
     const [source, setSource] = useState(null); // 'camera' | 'file'
     const [analysis, setAnalysis] = useState(null);
     const [bestScore, setBestScore] = useState(0);
+    const [facingMode, setFacingMode] = useState('environment');
+    const wakeLockRef = useRef(null);
 
     // --- Stage 2: prototype recording + comparison ---
     const recordingRef = useRef(null); // 'prototype' | 'attempt' | null
@@ -205,14 +212,20 @@ const MovementAnalysis = () => {
         if (landmarkerRef.current) return landmarkerRef.current;
         setStatus('loading');
         const fileset = await FilesetResolver.forVisionTasks(WASM_BASE);
-        landmarkerRef.current = await PoseLandmarker.createFromOptions(fileset, {
-            baseOptions: { modelAssetPath: MODEL_URL, delegate: 'GPU' },
+        const options = (delegate) => ({
+            baseOptions: { modelAssetPath: MODEL_URL, delegate },
             runningMode: 'VIDEO',
             numPoses: 1,
             minPoseDetectionConfidence: 0.5,
             minPosePresenceConfidence: 0.5,
             minTrackingConfidence: 0.5,
         });
+        try {
+            landmarkerRef.current = await PoseLandmarker.createFromOptions(fileset, options('GPU'));
+        } catch {
+            // Plenty of Android WebViews cannot hand WebGL to the task; CPU still works.
+            landmarkerRef.current = await PoseLandmarker.createFromOptions(fileset, options('CPU'));
+        }
         setStatus('ready');
         return landmarkerRef.current;
     }, []);
@@ -312,6 +325,8 @@ const MovementAnalysis = () => {
 
     const stopCamera = useCallback(() => {
         stopLoop();
+        wakeLockRef.current?.release?.().catch(() => {});
+        wakeLockRef.current = null;
         streamRef.current?.getTracks().forEach((t) => t.stop());
         streamRef.current = null;
         if (videoRef.current) videoRef.current.srcObject = null;
@@ -319,14 +334,21 @@ const MovementAnalysis = () => {
         setAnalysis(null);
     }, [stopLoop]);
 
-    const startCamera = useCallback(async () => {
+    const startCamera = useCallback(async (facing = facingMode) => {
         setError(null);
         try {
             await ensureLandmarker();
+            streamRef.current?.getTracks().forEach((t) => t.stop());
             const stream = await navigator.mediaDevices.getUserMedia({
-                video: { width: 1280, height: 720, facingMode: 'environment' },
+                video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: facing },
                 audio: false,
             });
+            // Athletes drill for minutes at a time without touching the screen.
+            try {
+                wakeLockRef.current = await navigator.wakeLock?.request('screen');
+            } catch {
+                // Wake lock is a nicety; carry on without it.
+            }
             streamRef.current = stream;
             const video = videoRef.current;
             video.srcObject = stream;
@@ -339,7 +361,13 @@ const MovementAnalysis = () => {
             setStatus('error');
             setError(e?.message || 'Could not start the camera.');
         }
-    }, [ensureLandmarker, loop, stopLoop]);
+    }, [ensureLandmarker, facingMode, loop, stopLoop]);
+
+    const flipCamera = () => {
+        const next = facingMode === 'environment' ? 'user' : 'environment';
+        setFacingMode(next);
+        if (source === 'camera') startCamera(next);
+    };
 
     const handleFile = useCallback(async (event) => {
         const file = event.target.files?.[0];
@@ -368,6 +396,7 @@ const MovementAnalysis = () => {
 
     useEffect(() => () => {
         stopLoop();
+        wakeLockRef.current?.release?.().catch(() => {});
         streamRef.current?.getTracks().forEach((t) => t.stop());
         landmarkerRef.current?.close?.();
         landmarkerRef.current = null;
@@ -392,6 +421,15 @@ const MovementAnalysis = () => {
                     </p>
                 </div>
                 <div className="flex items-center gap-2">
+                    {source === 'camera' && (
+                        <button
+                            onClick={flipCamera}
+                            className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                            title="Switch between the front and rear camera"
+                        >
+                            <SwitchCamera className="w-4 h-4" />
+                        </button>
+                    )}
                     {source === 'camera' ? (
                         <button
                             onClick={stopCamera}
@@ -401,7 +439,7 @@ const MovementAnalysis = () => {
                         </button>
                     ) : (
                         <button
-                            onClick={startCamera}
+                            onClick={() => startCamera()}
                             disabled={status === 'loading'}
                             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-60"
                         >
