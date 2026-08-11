@@ -1,7 +1,19 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FilesetResolver, PoseLandmarker, DrawingUtils } from '@mediapipe/tasks-vision';
-import { Activity, Camera, CameraOff, Upload, AlertTriangle, CheckCircle2, Loader2 } from 'lucide-react';
+import {
+    Activity, Camera, CameraOff, Upload, AlertTriangle, CheckCircle2, Loader2,
+    Circle, Square, Star, Trash2, GitCompare,
+} from 'lucide-react';
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
 import { clsx } from 'clsx';
+import {
+    compareToPrototype,
+    deletePrototype,
+    framesVector,
+    loadPrototypes,
+    savePrototype,
+    tempoNote,
+} from '../lib/movementCompare';
 import {
     MOVEMENTS,
     POSE_CONNECTIONS,
@@ -39,12 +51,84 @@ const MovementAnalysis = () => {
     const [analysis, setAnalysis] = useState(null);
     const [bestScore, setBestScore] = useState(0);
 
+    // --- Stage 2: prototype recording + comparison ---
+    const recordingRef = useRef(null); // 'prototype' | 'attempt' | null
+    const takeRef = useRef([]);
+    const [recording, setRecording] = useState(null);
+    const [takeLength, setTakeLength] = useState(0);
+    const [prototypes, setPrototypes] = useState(() => loadPrototypes());
+    const [selectedPrototypeId, setSelectedPrototypeId] = useState(null);
+    const [comparison, setComparison] = useState(null);
+
+    const movementPrototypes = prototypes.filter((p) => p.movementId === movementId);
+    const selectedPrototype =
+        movementPrototypes.find((p) => p.id === selectedPrototypeId) || movementPrototypes[0] || null;
+
+    // Mirrored into a ref so the stop-recording handler stays stable.
+    const selectedPrototypeRef = useRef(null);
+    useEffect(() => {
+        selectedPrototypeRef.current = selectedPrototype;
+    }, [selectedPrototype]);
+
+    const startRecording = useCallback((kind) => {
+        setError(null);
+        setComparison(null);
+        takeRef.current = [];
+        setTakeLength(0);
+        recordingRef.current = kind;
+        setRecording(kind);
+    }, []);
+
+    const stopRecording = () => {
+        const kind = recordingRef.current;
+        const frames = takeRef.current;
+        recordingRef.current = null;
+        setRecording(null);
+        if (!kind) return;
+
+        try {
+            if (kind === 'prototype') {
+                const movement = getMovement(movementRef.current.id);
+                const saved = savePrototype({
+                    name: `${movement.name} · ${new Date().toLocaleString()}`,
+                    movementId: movement.id,
+                    frames,
+                });
+                setPrototypes((prev) => [saved, ...prev]);
+                setSelectedPrototypeId(saved.id);
+            } else {
+                const prototype = selectedPrototypeRef.current;
+                if (!prototype) {
+                    setError('Record or select a prototype before comparing an attempt.');
+                    return;
+                }
+                const result = compareToPrototype(prototype, frames);
+                if (!result.ok) {
+                    setError(result.reason);
+                    return;
+                }
+                setComparison({ ...result, prototypeName: prototype.name });
+            }
+        } catch (e) {
+            setError(e?.message || 'Could not finish the recording.');
+        }
+    };
+
+    const removePrototype = useCallback((id) => {
+        setPrototypes(deletePrototype(id));
+        setComparison(null);
+    }, []);
+
     const selectMovement = useCallback((id) => {
         movementRef.current = getMovement(id);
         bestScoreRef.current = 0;
         setMovementId(id);
         setBestScore(0);
         setAnalysis(null);
+        setComparison(null);
+        setSelectedPrototypeId(null);
+        recordingRef.current = null;
+        setRecording(null);
     }, []);
 
     const ensureLandmarker = useCallback(async () => {
@@ -133,6 +217,10 @@ const MovementAnalysis = () => {
             const angles = landmarks ? computeJointAngles(landmarks) : [];
             const evaluation = evaluateMovement(movementRef.current, angles);
             drawFrame(landmarks, evaluation, angles);
+            if (recordingRef.current && landmarks) {
+                takeRef.current.push(framesVector(landmarks));
+                setTakeLength(takeRef.current.length);
+            }
             setAnalysis({ evaluation, angles, detected: Boolean(landmarks) });
             if (landmarks && evaluation.score > bestScoreRef.current) {
                 bestScoreRef.current = evaluation.score;
@@ -302,6 +390,156 @@ const MovementAnalysis = () => {
                         )}
                     </div>
                     <p className="text-sm text-slate-500 mt-3">{movement.description}</p>
+
+                    {/* Stage 2 — record a prototype, then compare attempts against it. */}
+                    <div className="mt-4 p-5 rounded-2xl border border-slate-200 bg-white">
+                        <div className="flex items-center justify-between gap-3 flex-wrap">
+                            <h2 className="font-semibold text-slate-800 flex items-center gap-2">
+                                <GitCompare className="w-4 h-4 text-indigo-600" />
+                                Prototype comparison
+                            </h2>
+                            {recording ? (
+                                <button
+                                    onClick={stopRecording}
+                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-rose-600 text-white hover:bg-rose-700"
+                                >
+                                    <Square className="w-4 h-4" />
+                                    Stop ({takeLength} frames)
+                                </button>
+                            ) : (
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        onClick={() => startRecording('prototype')}
+                                        disabled={!source}
+                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
+                                    >
+                                        <Star className="w-4 h-4" /> Record prototype
+                                    </button>
+                                    <button
+                                        onClick={() => startRecording('attempt')}
+                                        disabled={!source || !selectedPrototype}
+                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 text-white hover:bg-slate-900 disabled:opacity-50"
+                                    >
+                                        <Circle className="w-4 h-4" /> Record attempt
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+
+                        {recording && (
+                            <p className="mt-3 text-sm text-rose-600 flex items-center gap-2">
+                                <span className="w-2 h-2 rounded-full bg-rose-600 animate-pulse" />
+                                Recording the {recording === 'prototype' ? 'reference execution' : 'attempt'} —
+                                perform the movement once, then stop.
+                            </p>
+                        )}
+
+                        {!recording && movementPrototypes.length === 0 && (
+                            <p className="mt-3 text-sm text-slate-500">
+                                No prototype saved for {movement.name} yet. Record the movement done correctly once —
+                                every later attempt is scored against it.
+                            </p>
+                        )}
+
+                        {movementPrototypes.length > 0 && (
+                            <div className="mt-4 space-y-2">
+                                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                    Reference used
+                                </div>
+                                {movementPrototypes.map((p) => (
+                                    <div
+                                        key={p.id}
+                                        className={clsx(
+                                            'flex items-center justify-between gap-3 px-3 py-2 rounded-lg border cursor-pointer',
+                                            p.id === selectedPrototype?.id
+                                                ? 'border-indigo-300 bg-indigo-50'
+                                                : 'border-slate-200 hover:bg-slate-50',
+                                        )}
+                                        onClick={() => setSelectedPrototypeId(p.id)}
+                                    >
+                                        <div className="min-w-0">
+                                            <div className="text-sm font-medium text-slate-700 truncate">{p.name}</div>
+                                            <div className="text-xs text-slate-400">{p.sourceFrameCount} frames captured</div>
+                                        </div>
+                                        <button
+                                            onClick={(e) => { e.stopPropagation(); removePrototype(p.id); }}
+                                            className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                                            aria-label="Delete prototype"
+                                        >
+                                            <Trash2 className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+
+                        {comparison && (
+                            <div className="mt-5 pt-5 border-t border-slate-100 space-y-4">
+                                <div className="flex items-end gap-3 flex-wrap">
+                                    <div>
+                                        <div className="text-sm text-slate-500">Match against prototype</div>
+                                        <div className="text-4xl font-bold text-slate-900">{comparison.score}
+                                            <span className="text-base font-normal text-slate-400"> / 100</span>
+                                        </div>
+                                    </div>
+                                    <div className="text-sm text-slate-500 pb-1">
+                                        mean deviation {comparison.meanError}° · {tempoNote(comparison.tempoRatio)}
+                                    </div>
+                                </div>
+
+                                <div className="h-40">
+                                    <ResponsiveContainer width="100%" height="100%">
+                                        <LineChart data={comparison.timeline} margin={{ top: 5, right: 8, bottom: 5, left: -20 }}>
+                                            <XAxis
+                                                dataKey="phase"
+                                                tick={{ fontSize: 11, fill: '#94a3b8' }}
+                                                tickFormatter={(v) => `${v}%`}
+                                            />
+                                            <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} unit="°" />
+                                            <Tooltip
+                                                formatter={(v) => [`${v}°`, 'deviation']}
+                                                labelFormatter={(v) => `${v}% through the movement`}
+                                            />
+                                            <ReferenceLine y={8} stroke="#22c55e" strokeDasharray="4 4" />
+                                            <ReferenceLine y={16} stroke="#f59e0b" strokeDasharray="4 4" />
+                                            <Line type="monotone" dataKey="error" stroke="#4f46e5" strokeWidth={2} dot={false} />
+                                        </LineChart>
+                                    </ResponsiveContainer>
+                                </div>
+
+                                <div className="space-y-2">
+                                    {comparison.joints.map((j) => (
+                                        <div key={j.id} className="flex items-center gap-3">
+                                            <div className="w-32 shrink-0 text-sm text-slate-600">{j.label}</div>
+                                            <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                                                <div
+                                                    className="h-full"
+                                                    style={{
+                                                        width: `${Math.min(100, (j.meanError / 30) * 100)}%`,
+                                                        backgroundColor: statusColor(j.status),
+                                                    }}
+                                                />
+                                            </div>
+                                            <div className="w-36 text-right text-xs tabular-nums text-slate-500">
+                                                {j.meanError}° off · {j.bias > 0 ? 'more open' : 'more closed'}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                {comparison.worstJoint && (
+                                    <div className="text-sm text-slate-600 flex gap-2">
+                                        <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                                        <span>
+                                            Biggest difference from the prototype: <strong>{comparison.worstJoint.label}</strong>,
+                                            averaging {comparison.worstJoint.meanError}° {comparison.worstJoint.bias > 0 ? 'more open' : 'more closed'}
+                                            {' '}(peaking at {comparison.worstJoint.worstError}°).
+                                        </span>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
                 </div>
 
                 <div className="space-y-4">
