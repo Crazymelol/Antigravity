@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FilesetResolver, PoseLandmarker, DrawingUtils } from '@mediapipe/tasks-vision';
 import {
     Activity, Camera, CameraOff, Upload, AlertTriangle, CheckCircle2, Loader2,
-    Circle, Square, Star, Trash2, GitCompare, Download, FileUp, Sparkles,
+    Circle, Square, Star, Trash2, GitCompare, Download, FileUp, Sparkles, FileVideo, Play,
 } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
 import { clsx } from 'clsx';
@@ -17,6 +17,7 @@ import {
     tempoNote,
 } from '../lib/movementCompare';
 import { builtinPrototypes } from '../lib/referenceModels';
+import { consistencyNote, evaluateVideo, extractTakeFromVideo } from '../lib/videoEvaluation';
 import {
     MOVEMENTS,
     POSE_CONNECTIONS,
@@ -62,6 +63,9 @@ const MovementAnalysis = () => {
     const [prototypes, setPrototypes] = useState(() => loadPrototypes());
     const [selectedPrototypeId, setSelectedPrototypeId] = useState(null);
     const [comparison, setComparison] = useState(null);
+    const [videoReport, setVideoReport] = useState(null);
+    const [evaluating, setEvaluating] = useState(false);
+    const [progress, setProgress] = useState(0);
 
     const BUILTIN = builtinPrototypes();
     const movementPrototypes = [
@@ -121,6 +125,39 @@ const MovementAnalysis = () => {
         }
     };
 
+    // Offline pass over the whole clip: scrub, find every rep, score each one.
+    const evaluateWholeVideo = async () => {
+        const prototype = selectedPrototypeRef.current;
+        const video = videoRef.current;
+        if (!prototype || !video) return;
+        setError(null);
+        setVideoReport(null);
+        setComparison(null);
+        setEvaluating(true);
+        setProgress(0);
+        stopLoop();
+        try {
+            const landmarker = await ensureLandmarker();
+            const take = await extractTakeFromVideo(video, landmarker, { onProgress: setProgress });
+            const report = evaluateVideo(prototype, take);
+            if (!report.ok) setError(report.reason);
+            else setVideoReport({ ...report, prototypeName: prototype.name });
+        } catch (e) {
+            setError(e?.message || 'Could not evaluate that video.');
+        } finally {
+            setEvaluating(false);
+            lastVideoTimeRef.current = -1;
+            loop();
+        }
+    };
+
+    const jumpToRep = (rep) => {
+        const video = videoRef.current;
+        if (!video) return;
+        video.currentTime = rep.startTime;
+        video.play().catch(() => {});
+    };
+
     const handleImport = async (event) => {
         const file = event.target.files?.[0];
         event.target.value = '';
@@ -158,6 +195,7 @@ const MovementAnalysis = () => {
         setBestScore(0);
         setAnalysis(null);
         setComparison(null);
+        setVideoReport(null);
         setSelectedPrototypeId(null);
         recordingRef.current = null;
         setRecording(null);
@@ -313,6 +351,8 @@ const MovementAnalysis = () => {
             streamRef.current = null;
             const video = videoRef.current;
             video.srcObject = null;
+            setVideoReport(null);
+            setComparison(null);
             video.src = URL.createObjectURL(file);
             video.muted = true;
             video.loop = true;
@@ -446,6 +486,15 @@ const MovementAnalysis = () => {
                                         className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
                                     >
                                         <Star className="w-4 h-4" /> Record prototype
+                                    </button>
+                                    <button
+                                        onClick={evaluateWholeVideo}
+                                        disabled={source !== 'file' || !selectedPrototype || evaluating}
+                                        title={source === 'file' ? 'Score every repetition in the uploaded clip' : 'Upload a video to evaluate it end to end'}
+                                        className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 disabled:opacity-50 text-sm"
+                                    >
+                                        {evaluating ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileVideo className="w-4 h-4" />}
+                                        Evaluate whole video
                                     </button>
                                     <label className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer text-sm">
                                         <FileUp className="w-4 h-4" /> Import model
@@ -599,6 +648,103 @@ const MovementAnalysis = () => {
                                         </span>
                                     </div>
                                 )}
+                            </div>
+                        )}
+
+                        {evaluating && (
+                            <div className="mt-5 pt-5 border-t border-slate-100">
+                                <div className="flex items-center justify-between text-sm text-slate-600">
+                                    <span>Scrubbing the clip and scoring every repetition…</span>
+                                    <span className="tabular-nums">{Math.round(progress * 100)}%</span>
+                                </div>
+                                <div className="mt-2 h-2 rounded-full bg-slate-100 overflow-hidden">
+                                    <div className="h-full bg-emerald-500 transition-all" style={{ width: `${progress * 100}%` }} />
+                                </div>
+                            </div>
+                        )}
+
+                        {videoReport && !evaluating && (
+                            <div className="mt-5 pt-5 border-t border-slate-100 space-y-4">
+                                <div className="flex items-end justify-between gap-3 flex-wrap">
+                                    <div>
+                                        <div className="text-sm text-slate-500">
+                                            Whole-clip evaluation vs {videoReport.prototypeName}
+                                        </div>
+                                        <div className="text-4xl font-bold text-slate-900">
+                                            {videoReport.meanScore}
+                                            <span className="text-base font-normal text-slate-400"> / 100 average</span>
+                                        </div>
+                                    </div>
+                                    <div className="text-sm text-slate-500 pb-1">
+                                        {videoReport.repCount} {videoReport.repCount === 1 ? 'repetition' : 'repetitions'} found
+                                        {!videoReport.segmented && ' (scored as one continuous take)'}
+                                    </div>
+                                </div>
+
+                                <div className="text-sm text-slate-600">
+                                    {consistencyNote(videoReport.consistency)}
+                                </div>
+
+                                {videoReport.repCount > 1 && (
+                                    <div className="h-32">
+                                        <ResponsiveContainer width="100%" height="100%">
+                                            <LineChart data={videoReport.chart} margin={{ top: 5, right: 8, bottom: 5, left: -20 }}>
+                                                <XAxis dataKey="rep" tick={{ fontSize: 11, fill: '#94a3b8' }} />
+                                                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: '#94a3b8' }} />
+                                                <Tooltip
+                                                    formatter={(v) => [`${v}/100`, 'match']}
+                                                    labelFormatter={(v) => `Rep ${v}`}
+                                                />
+                                                <ReferenceLine y={videoReport.meanScore} stroke="#94a3b8" strokeDasharray="4 4" />
+                                                <Line type="monotone" dataKey="score" stroke="#059669" strokeWidth={2} dot={{ r: 3 }} />
+                                            </LineChart>
+                                        </ResponsiveContainer>
+                                    </div>
+                                )}
+
+                                <div className="space-y-2">
+                                    {videoReport.reps.map((rep) => (
+                                        <button
+                                            key={rep.index}
+                                            onClick={() => jumpToRep(rep)}
+                                            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-left"
+                                        >
+                                            <Play className="w-4 h-4 text-slate-400 shrink-0" />
+                                            <div className="w-16 shrink-0 text-sm font-medium text-slate-700">
+                                                Rep {rep.index}
+                                            </div>
+                                            <div className="w-20 shrink-0 text-xs text-slate-400 tabular-nums">
+                                                {rep.startTime.toFixed(1)}s
+                                            </div>
+                                            <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                                                <div
+                                                    className="h-full"
+                                                    style={{
+                                                        width: `${rep.score}%`,
+                                                        backgroundColor: statusColor(
+                                                            rep.score >= 80 ? 'good' : rep.score >= 60 ? 'warn' : 'bad',
+                                                        ),
+                                                    }}
+                                                />
+                                            </div>
+                                            <div className="w-12 text-right text-sm font-semibold tabular-nums text-slate-700">
+                                                {rep.score}
+                                            </div>
+                                            <div className="w-28 text-right text-xs text-slate-400 truncate">
+                                                {rep.worstJoint?.label}
+                                            </div>
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <div className="text-sm text-slate-600 flex gap-2">
+                                    <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                                    <span>
+                                        Recurring across the clip: <strong>{videoReport.recurring[0]?.label}</strong>
+                                        {' '}({videoReport.recurring[0]?.meanError}° average deviation).
+                                        {' '}Weakest rep was #{videoReport.worstRep.index} at {videoReport.worstRep.score}/100.
+                                    </span>
+                                </div>
                             </div>
                         )}
                     </div>
