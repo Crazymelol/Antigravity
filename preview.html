@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3DAXIS.gr - Υπηρεσίες 3D Εκτύπωσης & Pokémon Collectibles</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2B6FA0',
+                        accent: '#F47D35',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-zinc-900 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-zinc-200 shadow-sm text-zinc-900">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="logo.jpg" alt="3DAXIS" class="h-9 w-auto rounded-lg shadow-sm">
+                <span class="font-black text-lg tracking-tight text-zinc-900">3DAXIS<span class="text-[#F47D35]">.gr</span></span>
+            </div>
+            <nav class="hidden md:flex items-center gap-6">
+                <a href="#" class="text-[#2B6FA0] font-bold text-sm">Αρχική</a>
+                <a href="#" class="text-zinc-700 hover:text-zinc-900 font-medium text-sm">Προϊόντα</a>
+                <a href="#" class="text-zinc-700 hover:text-zinc-900 font-medium text-sm">Υπολογιστής</a>
+                <a href="#" class="text-zinc-700 hover:text-zinc-900 font-medium text-sm">Επικοινωνία</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="https://3daxisgr.etsy.com" target="_blank" class="px-4 py-2 bg-[#F47D35] text-white text-sm font-bold rounded-lg hover:bg-[#e06c27] shadow-sm">Etsy Shop</a>
+                <a href="mailto:notarasioannis@gmail.com" class="px-4 py-2 bg-white text-black text-sm font-bold rounded-lg border border-zinc-300 shadow-sm">Παραγγελία</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 flex flex-col items-center justify-center px-4 pt-28 pb-12 text-center max-w-6xl mx-auto w-full">
+
+        <!-- Sale Badge -->
+        <div class="mb-8 px-4 py-1.5 rounded-full bg-[#2B6FA0]/10 border border-[#2B6FA0]/20 text-[#2B6FA0] text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2B6FA0] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2B6FA0]"></span>
+            </span>
+            ΣΥΝΤΟΜΑ ΚΟΝΤΑ ΣΑΣ • 3DAXIS.GR
+        </div>
+
+        <!-- Logo Section -->
+        <div class="mb-8 transition-transform duration-500 hover:scale-105">
+            <img src="logo.jpg" alt="3DAXIS - Father & Son Innovation" class="w-48 md:w-56 h-auto drop-shadow-md rounded-2xl mx-auto border border-zinc-200">
+        </div>
+
+        <!-- Hero Title & Subtitle -->
+        <div class="space-y-6 max-w-3xl mx-auto mb-16">
+            <h1 class="text-5xl md:text-7xl font-black tracking-tight text-zinc-900">
+                Υπηρεσίες 3D Εκτύπωσης
+            </h1>
+            <p class="text-xl md:text-2xl text-zinc-600 font-medium">
+                Ειδικοί σε Pokémon collectibles και custom 3D εκτυπώσεις. Από MakerWorld στο σπίτι σας, με ποιότητα που ξεχωρίζει.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <a href="#products" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-black font-bold rounded-xl border border-zinc-300 hover:bg-zinc-100 transition-all text-lg shadow-md">
+                    Δείτε τη Συλλογή <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#calculator" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-black text-white font-bold rounded-xl hover:bg-zinc-800 transition-all text-lg shadow-md">
+                    <i data-lucide="calculator" class="w-5 h-5 text-[#F47D35]"></i> Υπολογιστής Τιμών
+                </a>
+            </div>
+        </div>
+
+        <!-- Price Calculator Section (Black Card) -->
+        <section id="calculator" class="w-full max-w-md mx-auto bg-black border border-zinc-800 rounded-2xl p-6 shadow-2xl text-white mb-20 text-left">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-3 bg-zinc-900 border border-zinc-800 rounded-xl text-[#2B6FA0]">
+                    <i data-lucide="calculator" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-xl font-bold text-white">Υπολογισμός Κόστους</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Material Selection -->
+                <div class="space-y-2">
+                    <label class="text-sm text-zinc-300 font-medium flex items-center gap-2">
+                        <i data-lucide="box" class="w-4 h-4 text-[#2B6FA0]"></i> Επιλογή Υλικού
+                    </label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="setMaterial('PLA', 0.05)" id="mat-PLA" class="mat-btn p-3 rounded-xl text-sm font-bold transition-all border bg-white text-black border-white shadow-md">PLA (Standard)</button>
+                        <button onclick="setMaterial('PETG', 0.07)" id="mat-PETG" class="mat-btn p-3 rounded-xl text-sm font-bold transition-all border bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-zinc-700">PETG (Αντοχής)</button>
+                        <button onclick="setMaterial('TPU', 0.10)" id="mat-TPU" class="mat-btn p-3 rounded-xl text-sm font-bold transition-all border bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-zinc-700">TPU (Εύκαμπτο)</button>
+                        <button onclick="setMaterial('ABS', 0.08)" id="mat-ABS" class="mat-btn p-3 rounded-xl text-sm font-bold transition-all border bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-zinc-700">ABS (Βιομηχανικό)</button>
+                    </div>
+                </div>
+
+                <!-- Grams Slider -->
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <label class="text-sm text-zinc-300 font-medium flex items-center gap-2">
+                            <i data-lucide="scale" class="w-4 h-4 text-[#2B6FA0]"></i> Βάρος (γραμμάρια)
+                        </label>
+                        <span id="grams-val" class="text-white font-mono bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg text-xs font-bold">50g</span>
+                    </div>
+                    <input type="range" min="1" max="1000" value="50" id="grams-slider" oninput="calculate()" class="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#2B6FA0]">
+                </div>
+
+                <!-- Hours Slider -->
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <label class="text-sm text-zinc-300 font-medium flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-[#2B6FA0]"></i> Χρόνος (ώρες)
+                        </label>
+                        <span id="hours-val" class="text-white font-mono bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg text-xs font-bold">2h</span>
+                    </div>
+                    <input type="range" min="0.5" max="100" step="0.5" value="2" id="hours-slider" oninput="calculate()" class="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#2B6FA0]">
+                </div>
+
+                <!-- Result Card -->
+                <div class="mt-8 p-6 bg-zinc-900 rounded-xl border border-zinc-800 flex flex-col items-center text-center">
+                    <span class="text-zinc-400 text-sm font-medium uppercase tracking-wider">Εκτιμώμενη Τιμή</span>
+                    <div class="flex items-start justify-center text-[#2B6FA0] mt-2">
+                        <span class="text-3xl font-bold mt-1">€</span>
+                        <span id="total-price" class="text-5xl font-black tracking-tighter text-white">8.50</span>
+                    </div>
+                    <p class="text-xs text-zinc-400 mt-2">Περιλαμβάνει υλικό, προετοιμασία & ρεύμα.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Gallery Section (Black Cards) -->
+        <section id="products" class="w-full max-w-6xl mx-auto px-4 py-12 mb-16">
+            <div class="flex flex-col items-center mb-12">
+                <h2 class="text-3xl md:text-5xl font-black text-zinc-900 mb-4 text-center">
+                    Δημοφιλή Προϊόντα
+                </h2>
+                <p class="text-zinc-600 text-center max-w-2xl font-medium">
+                    Επιλεγμένα σχέδια, τυπωμένα με την ποιότητα του 3DAXIS. Από Pokémon collectibles μέχρι αρθρωτά μοντέλα.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+                <!-- Product 1 -->
+                <div class="group relative bg-black border border-zinc-800 rounded-2xl overflow-hidden hover:border-[#2B6FA0]/50 transition-all shadow-2xl">
+                    <div class="aspect-square bg-zinc-900 relative overflow-hidden flex flex-col items-center justify-center text-white p-6 text-center">
+                        <div class="absolute top-4 left-4 z-10 flex gap-2">
+                            <span class="bg-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">HOT</span>
+                        </div>
+                        <div class="text-6xl mb-3">🔴</div>
+                        <span class="font-bold text-sm uppercase tracking-wider">Classic Pokéball</span>
+                        <span class="font-mono text-xs text-zinc-400">18.00€</span>
+                    </div>
+                    <div class="p-6 bg-black">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-white">Classic Pokéball</h3>
+                            <div class="bg-[#2B6FA0]/20 text-white font-mono font-bold px-3 py-1 rounded-lg border border-[#2B6FA0]/30">18.00€</div>
+                        </div>
+                        <p class="text-zinc-300 text-sm leading-relaxed mb-6 h-12">Το αυθεντικό Pokéball σε πλήρη κλίμακα. Ανοίγει και κλείνει με ακρίβεια.</p>
+                        <button class="w-full py-3 bg-white text-black hover:bg-zinc-200 font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-md">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Προσθήκη
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group relative bg-black border border-zinc-800 rounded-2xl overflow-hidden hover:border-[#2B6FA0]/50 transition-all shadow-2xl">
+                    <div class="aspect-square bg-zinc-900 relative overflow-hidden flex flex-col items-center justify-center text-white p-6 text-center">
+                        <div class="absolute top-4 left-4 z-10 flex gap-2">
+                            <span class="bg-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">HOT</span>
+                        </div>
+                        <div class="text-6xl mb-3">⚡</div>
+                        <span class="font-bold text-sm uppercase tracking-wider">Pokémon Type Signs</span>
+                        <span class="font-mono text-xs text-zinc-400">12.00€</span>
+                    </div>
+                    <div class="p-6 bg-black">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-white">Pokémon Type Signs</h3>
+                            <div class="bg-[#2B6FA0]/20 text-white font-mono font-bold px-3 py-1 rounded-lg border border-[#2B6FA0]/30">12.00€</div>
+                        </div>
+                        <p class="text-zinc-300 text-sm leading-relaxed mb-6 h-12">Επιγραφές με τα Pokemon Types (Fire, Water, Grass). Τέλειες για διακόσμηση.</p>
+                        <button class="w-full py-3 bg-white text-black hover:bg-zinc-200 font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-md">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Προσθήκη
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group relative bg-black border border-zinc-800 rounded-2xl overflow-hidden hover:border-[#2B6FA0]/50 transition-all shadow-2xl">
+                    <div class="aspect-square bg-zinc-900 relative overflow-hidden flex flex-col items-center justify-center text-white p-6 text-center">
+                        <div class="absolute top-4 left-4 z-10 flex gap-2">
+                            <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">NEW</span>
+                        </div>
+                        <div class="text-6xl mb-3">🐉</div>
+                        <span class="font-bold text-sm uppercase tracking-wider">Articulated Dragon</span>
+                        <span class="font-mono text-xs text-zinc-400">22.00€</span>
+                    </div>
+                    <div class="p-6 bg-black">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-white">Articulated Dragon</h3>
+                            <div class="bg-[#2B6FA0]/20 text-white font-mono font-bold px-3 py-1 rounded-lg border border-[#2B6FA0]/30">22.00€</div>
+                        </div>
+                        <p class="text-zinc-300 text-sm leading-relaxed mb-6 h-12">Πλήρως αρθρωτός δράκος, εκτυπωμένος χωρίς υποστηρίξεις.</p>
+                        <button class="w-full py-3 bg-white text-black hover:bg-zinc-200 font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-md">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Προσθήκη
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Grid (Black Cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 text-left max-w-4xl w-full mb-16">
+            <div class="p-6 rounded-2xl bg-black border border-zinc-800 shadow-xl hover:border-zinc-700 transition-all text-white">
+                <i data-lucide="box" class="w-8 h-8 text-[#2B6FA0] mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Pokémon Specialist</h3>
+                <p class="text-zinc-300 text-sm leading-relaxed">Ειδικευμένοι σε Pokéballs, signs και custom Pokémon items. Εμπειρία σε παραγγελίες για collectors.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-black border border-zinc-800 shadow-xl hover:border-zinc-700 transition-all text-white">
+                <i data-lucide="hammer" class="w-8 h-8 text-[#2B6FA0] mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Υλικά Αντοχής</h3>
+                <p class="text-zinc-300 text-sm leading-relaxed">PLA+, PETG, TPU και εξειδικευμένα υλικά για τέλεια φινιρίσματα.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-black border border-zinc-800 shadow-xl hover:border-zinc-700 transition-all text-white">
+                <i data-lucide="printer" class="w-8 h-8 text-[#2B6FA0] mb-4"></i>
+                <h3 class="text-lg font-bold text-white mb-2">Print-in-Place Tech</h3>
+                <p class="text-zinc-300 text-sm leading-relaxed">Αρθρωτά models χωρίς υποστηρίξεις με σύγχρονο εξοπλισμό.</p>
+            </div>
+        </div>
+
+        <!-- Contact CTA (Black Card with White Button) -->
+        <div class="w-full max-w-4xl px-4 mb-16">
+            <div class="relative overflow-hidden rounded-3xl bg-black border border-zinc-800 p-8 md:p-12 text-center shadow-2xl text-white">
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="w-16 h-16 bg-zinc-900 border border-zinc-800 rounded-2xl flex items-center justify-center mb-6 text-white shadow-md">
+                        <i data-lucide="mail" class="w-8 h-8"></i>
+                    </div>
+
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Έχετε έτοιμο σχέδιο;</h2>
+                    <p class="text-zinc-300 max-w-lg mx-auto mb-8 text-lg">
+                        Χρειάζεστε κάτι εξειδικευμένο; Στείλτε μας το αρχείο σας για έλεγχο και άμεση προσφορά από την ομάδα του 3DAXIS.
+                    </p>
+
+                    <a href="mailto:notarasioannis@gmail.com" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition-all text-lg shadow-lg">
+                        <i data-lucide="mail" class="w-5 h-5"></i> Επικοινωνία
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-black border-t border-zinc-800 py-12 px-4 text-white text-center md:text-left">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <h3 class="font-black text-xl text-white mb-2">3DAXIS.gr</h3>
+                <p class="text-zinc-400 text-sm">Father & Son Innovation • Athens</p>
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="p-2.5 bg-white text-black rounded-full hover:bg-zinc-200 transition-all shadow-md"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="p-2.5 bg-white text-black rounded-full hover:bg-zinc-200 transition-all shadow-md"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="#" class="p-2.5 bg-white text-black rounded-full hover:bg-zinc-200 transition-all shadow-md"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+            </div>
+            <div class="text-zinc-500 text-xs">
+                &copy; 2026 3DAXIS.gr
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        lucide.createIcons();
+
+        let currentRate = 0.05;
+        const fixedCost = 3.50;
+
+        function setMaterial(name, rate) {
+            currentRate = rate;
+            document.querySelectorAll('.mat-btn').forEach(btn => {
+                btn.className = 'mat-btn p-3 rounded-xl text-sm font-bold transition-all border bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-zinc-700';
+            });
+            const activeBtn = document.getElementById('mat-' + name);
+            if(activeBtn) {
+                activeBtn.className = 'mat-btn p-3 rounded-xl text-sm font-bold transition-all border bg-white text-black border-white shadow-md';
+            }
+            calculate();
+        }
+
+        function calculate() {
+            const grams = parseFloat(document.getElementById('grams-slider').value);
+            const hours = parseFloat(document.getElementById('hours-slider').value);
+
+            document.getElementById('grams-val').innerText = grams + 'g';
+            document.getElementById('hours-val').innerText = hours + 'h';
+
+            const total = fixedCost + (grams * currentRate) + (hours * 1.25);
+            document.getElementById('total-price').innerText = total.toFixed(2);
+        }
+    </script>
+</body>
+</html>
