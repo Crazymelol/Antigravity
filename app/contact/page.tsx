@@ -93,7 +93,7 @@ export default function ContactPage() {
                             <p className="text-xs text-zinc-400 font-bold uppercase tracking-widest mb-2">Τοποθεσία</p>
                             <p className="text-white font-bold text-lg">Athens, Greece 🇬🇷</p>
                             <p className="text-zinc-400 text-sm mt-1">
-                                Παράδοση σε όλη την Ελλάδα μέσω courier. Δωρεάν αποστολή για παραγγελίες άνω των 50€.
+                                Παράδοση σε όλη την Ελλάδα μέσω courier με ασφαλή συσκευασία.
                             </p>
                         </div>
                     </motion.div>
@@ -115,7 +115,7 @@ export default function ContactPage() {
                                     },
                                     {
                                         q: 'Πόσο κοστίζει η αποστολή;',
-                                        a: 'Η αποστολή γίνεται με courier σε όλη την Ελλάδα (ACS / BoxNow). Κόστος ~3-5€ ανάλογα βάρος. Δωρεάν για παραγγελίες άνω των 50€.'
+                                        a: 'Η αποστολή γίνεται με courier σε όλη την Ελλάδα (ACS / BoxNow) με δυνατότητα αντικαταβολής.'
                                     },
                                     {
                                         q: 'Σε πόσες μέρες παραλαμβάνω;',

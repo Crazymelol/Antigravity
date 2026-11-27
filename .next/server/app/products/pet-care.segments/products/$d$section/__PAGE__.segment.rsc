@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
 2:I[47257,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/d2be314c3ece3fbe.js"],"ClientPageRoot"]
-3:I[55462,["/_next/static/chunks/6facfcd85a890a4b.js","/_next/static/chunks/a8dc7f3e95853e0f.js","/_next/static/chunks/e095389060490105.js"],"default"]
+3:I[55462,["/_next/static/chunks/6facfcd85a890a4b.js","/_next/static/chunks/a8dc7f3e95853e0f.js","/_next/static/chunks/9bf0571aad2fc297.js"],"default"]
 6:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
 7:"$Sreact.suspense"
-0:{"buildId":"OH8BMfODoxxiuqB8Iphjo","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{"section":"pet-care"},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/e095389060490105.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+0:{"buildId":"HyJgih8Izmf2_CseuTbeY","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{"section":"pet-care"},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/9bf0571aad2fc297.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
 4:{}
 5:{"section":"pet-care"}
 8:null

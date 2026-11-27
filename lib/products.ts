@@ -35,7 +35,6 @@ export const PRODUCTS: Product[] = [
         },
         image: '/products/stand.jpg',
         images: ['/products/stand.jpg'],
-        price: 14.00,
         category: 'functional',
         section: '3d-printing',
         isNew: true,
@@ -60,7 +59,6 @@ export const PRODUCTS: Product[] = [
         },
         image: '/products/popup-tree.png',
         images: ['/products/popup-tree.png'],
-        price: 15.00,
         category: 'art',
         section: '3d-printing',
         isNew: true,
@@ -84,7 +82,6 @@ export const PRODUCTS: Product[] = [
         },
         image: '/products/basketball-bin.png',
         images: ['/products/basketball-bin.png'],
-        price: 12.00,
         category: 'toy',
         section: '3d-printing',
         isNew: true
@@ -107,7 +104,6 @@ export const PRODUCTS: Product[] = [
         },
         image: '/products/dog-sponge.png',
         images: ['/products/dog-sponge.png'],
-        price: 9.00,
         category: 'functional',
         section: '3d-printing',
         isNew: true
@@ -137,7 +133,6 @@ export const PRODUCTS: Product[] = [
             '/products/fancy-bowl-3.png',
             '/products/fancy-bowl-4.png'
         ],
-        price: 15.00,
         category: 'functional',
         section: 'pet-care',
         isNew: true,
@@ -165,7 +160,6 @@ export const PRODUCTS: Product[] = [
             '/products/pipoca-bowl-1.png',
             '/products/pipoca-bowl-2.png'
         ],
-        price: 24.00,
         category: 'functional',
         section: 'pet-care',
         isNew: true,

@@ -296,13 +296,11 @@ export default function Home() {
                                     />
                                 </div>
                                 <div className="p-6 bg-black">
-                                    <div className="flex justify-between items-start mb-2">
-                                        <h3 className="font-bold text-white text-xl group-hover:text-[#2B6FA0] transition-colors">{product.name}</h3>
-                                        {product.price && (
-                                            <span className="text-white font-mono font-bold text-sm bg-[#2B6FA0]/20 border border-[#2B6FA0]/30 px-3 py-1 rounded-lg shrink-0 ml-2">
-                                                {product.price.toFixed(2)}€
-                                            </span>
-                                        )}
+                                    <div className="flex justify-between items-start mb-2 gap-2">
+                                        <h3 className="font-bold text-white text-xl group-hover:text-[#2B6FA0] transition-colors leading-tight">{product.name}</h3>
+                                        <span className="text-zinc-400 font-medium text-xs bg-white/10 px-2.5 py-1 rounded-lg shrink-0 border border-white/5 whitespace-nowrap">
+                                            Custom Print
+                                        </span>
                                     </div>
                                     <p className="text-zinc-400 text-sm leading-relaxed mb-6 h-12 line-clamp-2">{product.description}</p>
                                     <div className="w-full py-3 bg-white text-black hover:bg-zinc-200 font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-md">

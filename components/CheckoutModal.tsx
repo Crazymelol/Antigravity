@@ -57,8 +57,8 @@ export function CheckoutModal({ isOpen, onClose, product }: CheckoutModalProps) 
                                         <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
                                     </div>
                                     <h3 className="text-white font-bold mb-1">{product.name}</h3>
-                                    <p className="text-[#F47D35] font-mono font-black text-xl">
-                                        {product.price?.toFixed(2) || 'Custom'}€
+                                    <p className="text-[#F47D35] font-bold text-sm bg-[#F47D35]/10 px-2.5 py-1 rounded-lg inline-block border border-[#F47D35]/20">
+                                        Κατόπιν Προσφοράς
                                     </p>
                                     <div className="mt-8 space-y-4">
                                         <div className="flex items-center gap-2 text-zinc-500 text-xs">
@@ -132,7 +132,7 @@ export function CheckoutModal({ isOpen, onClose, product }: CheckoutModalProps) 
                                         type="submit"
                                         className="w-full py-4 bg-[#F47D35] text-white font-black rounded-xl flex items-center justify-center gap-2 hover:bg-[#f99058] transition-all hover:scale-[1.02]"
                                     >
-                                        Ολοκλήρωση Παραγγελίας <ArrowRight className="w-5 h-5" />
+                                        Αποστολή Αιτήματος / Παραγγελίας <ArrowRight className="w-5 h-5" />
                                     </button>
                                 </form>
                             </div>
@@ -145,20 +145,10 @@ export function CheckoutModal({ isOpen, onClose, product }: CheckoutModalProps) 
                                 >
                                     <CheckCircle2 className="w-10 h-10 text-green-500" />
                                 </motion.div>
-                                <h2 className="text-3xl font-black text-white mb-4">Η παραγγελία ελήφθη!</h2>
+                                <h2 className="text-3xl font-black text-white mb-4">Το αίτημα ελήφθη!</h2>
                                 <p className="text-zinc-400 text-lg mb-8">
-                                    Θα σας καλέσουμε άμεσα στο κινητό σας για επιβεβαίωση και λεπτομέρειες αποστολής.
+                                    Θα επικοινωνήσουμε άμεσα μαζί σας για επιβεβαίωση, λεπτομέρειες και τελική προσφορά αποστολής.
                                 </p>
-                                {paymentMethod === 'bank' && (
-                                    <div className="bg-[#111113] border border-white/5 rounded-2xl p-6 mb-8 text-left">
-                                        <p className="text-zinc-500 text-[10px] font-black uppercase tracking-widest mb-3">Στοιχεία Κατάθεσης</p>
-                                        <div className="space-y-2 font-mono text-sm">
-                                            <p className="text-white"><span className="text-zinc-600">IBAN:</span> GR00 0000 0000 0000 0000 0000 000</p>
-                                            <p className="text-white"><span className="text-zinc-600">REVOLUT:</span> @3daxis_gr</p>
-                                            <p className="text-white"><span className="text-zinc-600">Δικαιούχος:</span> Ioannis Notaras</p>
-                                        </div>
-                                    </div>
-                                )}
                                 <button
                                     onClick={onClose}
                                     className="px-8 py-3 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition-all"

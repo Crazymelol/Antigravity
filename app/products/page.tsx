@@ -67,7 +67,6 @@ export default function AllProductsPage() {
                 {/* Product Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {filtered.map((product) => {
-                        const isForSale = !!product.price;
                         const isPrinting = product.section === '3d-printing';
                         const accentColor = isPrinting ? 'text-[#F47D35]' : 'text-[#10b981]';
                         const borderHover = isPrinting ? 'hover:border-[#F47D35]/40' : 'hover:border-[#10b981]/40';
@@ -107,27 +106,21 @@ export default function AllProductsPage() {
                                 </div>
 
                                 <div className="p-5 flex-1 flex flex-col">
-                                    <div className="flex justify-between items-start mb-2">
+                                    <div className="flex justify-between items-start mb-2 gap-2">
                                         <h3 className={`text-lg font-bold text-white group-hover:${accentColor} transition-colors leading-tight`}>
                                             {product.name}
                                         </h3>
-                                        {isForSale && (
-                                            <span className={`${accentColor} font-mono font-bold text-sm bg-white/10 px-2.5 py-1 rounded-lg shrink-0 ml-2 border border-white/5`}>
-                                                {product.price!.toFixed(2)}€
-                                            </span>
-                                        )}
+                                        <span className="text-zinc-400 font-medium text-xs bg-white/10 px-2.5 py-1 rounded-lg shrink-0 border border-white/5 whitespace-nowrap">
+                                            Κατόπιν Παραγγελίας
+                                        </span>
                                     </div>
 
                                     <p className="text-zinc-400 text-sm leading-relaxed mb-5 line-clamp-2 flex-1">
                                         {product.description}
                                     </p>
 
-                                    <div className={`w-full py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all text-sm ${
-                                        isForSale
-                                            ? `bg-white text-black ${groupHoverBg} group-hover:text-white shadow-sm`
-                                            : `bg-zinc-800 text-zinc-300 border border-zinc-700`
-                                    }`}>
-                                        <ShoppingBag className="w-4 h-4" /> Λεπτομέρειες
+                                    <div className={`w-full py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all text-sm bg-white text-black ${groupHoverBg} group-hover:text-white shadow-sm`}>
+                                        <Eye className="w-4 h-4" /> Δες Λεπτομέρειες
                                     </div>
                                 </div>
                             </Link>
