@@ -57,8 +57,12 @@ export const PRODUCTS: Product[] = [
             'Ύψος (Ανοιχτό)': '15 cm',
             'Μηχανισμός': 'Spiral Print-in-Place'
         },
-        image: '/products/popup-tree.png',
-        images: ['/products/popup-tree.png'],
+        image: '/products/popup-tree/gold_tree_3d.jpg',
+        images: [
+            '/products/popup-tree/gold_tree_3d.jpg',
+            '/products/popup-tree/gold_tree_flat.jpg',
+            '/products/popup-tree/gold_tree_angle.jpg'
+        ],
         category: 'art',
         section: '3d-printing',
         isNew: true,
