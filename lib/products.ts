@@ -98,6 +98,35 @@ export const PRODUCTS: Product[] = [
         isBestSeller: true
     },
     {
+        id: 'japandi-reindeer-duo',
+        name: 'Japandi Reindeer Duo (Silk Gold Set)',
+        description: 'Πολυτελές σετ δύο χριστουγεννιάτικων ταράνδων (μεγάλος & μικρός) σε Silk Gold PLA με ribbed σκανδιναβική γεωμετρία.',
+        longDescription: 'Το παγκόσμιο #1 Best Seller χριστουγεννιάτικο decor από τον SabreDesign, εκτυπωμένο σε αποκλειστικό σετ δύο μεγεθών (175mm & 135mm). Με κομψό ribbed (ραβδωτό) ανάγλυφο σχεδιασμό που αντανακλά μοναδικά το φως και τις φλόγες των κεριών, το Reindeer Duo φέρνει την απόλυτη ζεστασιά και πολυτέλεια της σκανδιναβικής αισθητικής στο σπίτι σας. Εκτυπωμένο σε πολυτελές Silk Gold PLA, ιδανικό για τζάκια, τραπεζαρίες, ράφια και γιορτινά δώρα.',
+        features: [
+            'Ολοκληρωμένο σετ 2 τεμαχίων (Μεγάλος 175mm + Μικρός 135mm)',
+            'Μοναδική ribbed ανάγλυφη υφή με μεταλλικές αντανακλάσεις',
+            'Μονοκόμματη Print-in-Place κατασκευή χωρίς ενώσεις',
+            'Κορυφαία αισθητική Japandi / Scandinavian Luxury',
+            'Τέλειο γιορτινό δώρο και διακοσμητικό για τραπέζι ή τζάκι'
+        ],
+        specs: {
+            'Υλικό': 'Silk Gold PLA',
+            'Σχεδιασμός': 'SabreDesign',
+            'Περιεχόμενο': '2 Τάρανδοι (1x 175mm, 1x 135mm)',
+            'Φινίρισμα': 'Metallic Silk Sheen'
+        },
+        image: '/products/reindeer-duo/reindeer_duo_main.jpg',
+        images: [
+            '/products/reindeer-duo/reindeer_duo_main.jpg',
+            '/products/reindeer-duo/reindeer_duo_angle.jpg',
+            '/products/reindeer-duo/reindeer_duo_moody.jpg'
+        ],
+        category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
         id: 'basketball-hoop-bin',
         name: 'Basketball Hoop Desk Bin',
         description: 'Μίνι επιτραπέζια μπασκέτα με καλαθάκι γραφείου. Μετατρέψτε κάθε άχρηστη σημείωση σε νικητήριο σουτ!',
