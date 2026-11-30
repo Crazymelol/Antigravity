@@ -69,6 +69,35 @@ export const PRODUCTS: Product[] = [
         isBestSeller: true
     },
     {
+        id: 'minimalist-christmas-tree-trio',
+        name: 'Minimalist Christmas Tree Trio (Silk Gold)',
+        description: 'Σκανδιναβικό τρίο γεωμετρικών χριστουγεννιάτικων δέντρων σε Silk Gold PLA με κομψή slide-in βάση χωρίς κόλλα.',
+        longDescription: 'Μοντέρνο γιορτινό centerpiece σκανδιναβικής αισθητικής από την C4UStudio. Περιλαμβάνει τρία μοναδικά wireframe γεωμετρικά δέντρα διαφορετικού ύψους με διακοσμητικά αστέρια στην κορυφή, τα οποία κουμπώνουν συρταρωτά σε μία μίνιμαλ παραλληλόγραμμη βάση χωρίς ανάγκη για κόλλα. Εκτυπωμένο σε πολυτελές Silk Gold PLA με εκθαμβωτική μεταλλική λάμψη, ιδανικό για τραπεζαρίες, ράφια, μπουφέδες και γιορτινά δώρα.',
+        features: [
+            '3 μοναδικά γεωμετρικά δέντρα διαφορετικού ύψους',
+            'Έξυπνος slide-in σχεδιασμός χωρίς κόλλα',
+            'Πολυτελής μεταλλική απόχρωση Silk Gold PLA',
+            'Μινιμαλιστική σκανδιναβική αισθητική (Japandi)',
+            'Ιδανικό για holiday table centerpiece & luxury decor'
+        ],
+        specs: {
+            'Υλικό': 'Silk Gold PLA',
+            'Σχεδιασμός': 'C4UStudio',
+            'Περιεχόμενο': '3 Γεωμετρικά Δέντρα + 1 Slide-in Βάση',
+            'Συναρμολόγηση': 'Slide-in (Zero Glue)'
+        },
+        image: '/products/tree-trio/tree_trio_standing.jpg',
+        images: [
+            '/products/tree-trio/tree_trio_standing.jpg',
+            '/products/tree-trio/tree_trio_flat.jpg',
+            '/products/tree-trio/tree_trio_angle.jpg'
+        ],
+        category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
         id: 'basketball-hoop-bin',
         name: 'Basketball Hoop Desk Bin',
         description: 'Μίνι επιτραπέζια μπασκέτα με καλαθάκι γραφείου. Μετατρέψτε κάθε άχρηστη σημείωση σε νικητήριο σουτ!',
