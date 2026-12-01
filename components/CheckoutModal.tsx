@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle2, Truck, CreditCard, Wallet, Phone, MapPin, User, ArrowRight } from 'lucide-react';
+import { X, CheckCircle2, Truck, CreditCard, Wallet, Phone, MapPin, User, ArrowRight, Mail, Copy } from 'lucide-react';
 import { Product } from '@/lib/products';
 
 interface CheckoutModalProps {
@@ -14,11 +14,40 @@ interface CheckoutModalProps {
 export function CheckoutModal({ isOpen, onClose, product }: CheckoutModalProps) {
     const [step, setStep] = useState<'form' | 'success'>('form');
     const [paymentMethod, setPaymentMethod] = useState<'cod' | 'bank'>('cod');
+    const [fullName, setFullName] = useState('');
+    const [phone, setPhone] = useState('');
+    const [address, setAddress] = useState('');
+    const [copied, setCopied] = useState(false);
+
+    const priceLabel = product.price !== undefined ? `${product.price}€` : 'Κατόπιν Προσφοράς';
+    const paymentLabel = paymentMethod === 'cod' ? 'Αντικαταβολή' : 'Τραπεζική Κατάθεση';
+
+    const orderSummary = [
+        `Νέα Παραγγελία από 3DAXIS.gr`,
+        `Προϊόν: ${product.name}`,
+        `Τιμή: ${priceLabel}`,
+        `Ονοματεπώνυμο: ${fullName}`,
+        `Τηλέφωνο: ${phone}`,
+        `Διεύθυνση: ${address}`,
+        `Τρόπος Πληρωμής: ${paymentLabel}`,
+    ].join('\n');
+
+    const mailtoHref = `mailto:notarasioannis@gmail.com?subject=${encodeURIComponent(`Παραγγελία 3DAXIS: ${product.name}`)}&body=${encodeURIComponent(orderSummary)}`;
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        // Here you would typically send the data to a backend or use a service like Resend
+        window.location.href = mailtoHref;
         setStep('success');
+    };
+
+    const handleCopy = async () => {
+        try {
+            await navigator.clipboard.writeText(orderSummary);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2500);
+        } catch {
+            // ignore clipboard failure
+        }
     };
 
     return (
@@ -57,9 +86,16 @@ export function CheckoutModal({ isOpen, onClose, product }: CheckoutModalProps) 
                                         <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
                                     </div>
                                     <h3 className="text-white font-bold mb-1">{product.name}</h3>
-                                    <p className="text-[#F47D35] font-bold text-sm bg-[#F47D35]/10 px-2.5 py-1 rounded-lg inline-block border border-[#F47D35]/20">
-                                        Κατόπιν Προσφοράς
-                                    </p>
+                                    <div className="flex items-baseline gap-2">
+                                        <p className="text-[#F47D35] font-black text-lg bg-[#F47D35]/10 px-2.5 py-1 rounded-lg inline-block border border-[#F47D35]/20">
+                                            {priceLabel}
+                                        </p>
+                                        {product.originalPrice && (
+                                            <span className="text-zinc-500 line-through text-sm font-semibold">
+                                                {product.originalPrice}€
+                                            </span>
+                                        )}
+                                    </div>
                                     <div className="mt-8 space-y-4">
                                         <div className="flex items-center gap-2 text-zinc-500 text-xs">
                                             <Truck className="w-4 h-4" /> 1-3 μέρες παράδοση
@@ -80,6 +116,8 @@ export function CheckoutModal({ isOpen, onClose, product }: CheckoutModalProps) 
                                             <input
                                                 required
                                                 type="text"
+                                                value={fullName}
+                                                onChange={(e) => setFullName(e.target.value)}
                                                 placeholder="Ονοματεπώνυμο"
                                                 className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder:text-zinc-600 focus:border-[#F47D35] focus:outline-none transition-colors"
                                             />
@@ -89,6 +127,8 @@ export function CheckoutModal({ isOpen, onClose, product }: CheckoutModalProps) 
                                             <input
                                                 required
                                                 type="tel"
+                                                value={phone}
+                                                onChange={(e) => setPhone(e.target.value)}
                                                 placeholder="Κινητό Τηλέφωνο"
                                                 className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder:text-zinc-600 focus:border-[#F47D35] focus:outline-none transition-colors"
                                             />
@@ -98,6 +138,8 @@ export function CheckoutModal({ isOpen, onClose, product }: CheckoutModalProps) 
                                             <textarea
                                                 required
                                                 rows={2}
+                                                value={address}
+                                                onChange={(e) => setAddress(e.target.value)}
                                                 placeholder="Διεύθυνση, Πόλη, ΤΚ"
                                                 className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder:text-zinc-600 focus:border-[#F47D35] focus:outline-none transition-colors resize-none"
                                             />
@@ -145,12 +187,30 @@ export function CheckoutModal({ isOpen, onClose, product }: CheckoutModalProps) 
                                 >
                                     <CheckCircle2 className="w-10 h-10 text-green-500" />
                                 </motion.div>
-                                <h2 className="text-3xl font-black text-white mb-4">Το αίτημα ελήφθη!</h2>
-                                <p className="text-zinc-400 text-lg mb-8">
-                                    Θα επικοινωνήσουμε άμεσα μαζί σας για επιβεβαίωση, λεπτομέρειες και τελική προσφορά αποστολής.
+                                <h2 className="text-3xl font-black text-white mb-4">Ολοκλήρωση Παραγγελίας</h2>
+                                <p className="text-zinc-400 text-base mb-6">
+                                    Πατήστε «Αποστολή» στο email που άνοιξε (ή αντιγράψτε τα στοιχεία παρακάτω για αποστολή σε TikTok DM / email στο <span className="text-white font-semibold">notarasioannis@gmail.com</span>).
                                 </p>
+                                <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+                                    <a
+                                        href={mailtoHref}
+                                        className="px-6 py-3 bg-[#F47D35] text-white font-bold rounded-xl hover:bg-[#e06c27] transition-all inline-flex items-center justify-center gap-2"
+                                    >
+                                        <Mail className="w-4 h-4" /> Άνοιγμα Email
+                                    </a>
+                                    <button
+                                        type="button"
+                                        onClick={handleCopy}
+                                        className="px-6 py-3 bg-white/10 text-white font-bold rounded-xl hover:bg-white/20 transition-all inline-flex items-center justify-center gap-2 border border-white/10"
+                                    >
+                                        <Copy className="w-4 h-4" /> {copied ? 'Αντιγράφηκε!' : 'Αντιγραφή Στοιχείων'}
+                                    </button>
+                                </div>
                                 <button
-                                    onClick={onClose}
+                                    onClick={() => {
+                                        setStep('form');
+                                        onClose();
+                                    }}
                                     className="px-8 py-3 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition-all"
                                 >
                                     Επιστροφή στο Κατάστημα

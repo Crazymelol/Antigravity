@@ -298,9 +298,24 @@ export default function Home() {
                                 <div className="p-6 bg-black">
                                     <div className="flex justify-between items-start mb-2 gap-2">
                                         <h3 className="font-bold text-white text-xl group-hover:text-[#2B6FA0] transition-colors leading-tight">{product.name}</h3>
-                                        <span className="text-zinc-400 font-medium text-xs bg-white/10 px-2.5 py-1 rounded-lg shrink-0 border border-white/5 whitespace-nowrap">
-                                            Custom Print
-                                        </span>
+                                        {product.price !== undefined ? (
+                                            <div className="flex flex-col items-end shrink-0">
+                                                <div className="flex items-baseline gap-1.5">
+                                                    {product.originalPrice && (
+                                                        <span className="text-zinc-500 line-through text-xs font-semibold">
+                                                            {product.originalPrice}€
+                                                        </span>
+                                                    )}
+                                                    <span className="text-[#F47D35] font-black text-lg bg-[#F47D35]/15 px-2.5 py-0.5 rounded-lg border border-[#F47D35]/30 whitespace-nowrap">
+                                                        {product.price}€
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <span className="text-zinc-400 font-medium text-xs bg-white/10 px-2.5 py-1 rounded-lg shrink-0 border border-white/5 whitespace-nowrap">
+                                                Custom Print
+                                            </span>
+                                        )}
                                     </div>
                                     <p className="text-zinc-400 text-sm leading-relaxed mb-6 h-12 line-clamp-2">{product.description}</p>
                                     <div className="w-full py-3 bg-white text-black hover:bg-zinc-200 font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-md">

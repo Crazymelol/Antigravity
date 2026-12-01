@@ -8,6 +8,7 @@ export type Product = {
     image: string;
     images?: string[];
     price?: number;
+    originalPrice?: number;
     category: 'toy' | 'art' | 'functional' | 'part' | 'wearable' | 'accessory';
     section: '3d-printing' | 'pet-care';
     isNew?: boolean;
@@ -15,83 +16,34 @@ export type Product = {
 };
 
 export const PRODUCTS: Product[] = [
-    // ─── 3D PRINTING PRODUCTS ───
+    // ─── SILK GOLD CHRISTMAS COLLECTION ───
     {
-        id: 'minimal-headphones-stand',
-        name: 'Minimal Ergonomic Headphone Stand',
-        description: 'Κομψή και σταθερή επιτραπέζια βάση ακουστικών με εργονομική καμπύλη για την προστασία του headband.',
-        longDescription: 'Σχεδιασμένη με μινιμαλιστική γεωμετρία και χαμηλό κέντρο βάρους, η επιτραπέζια βάση της 3DAXIS παρέχει απόλυτη σταθερότητα και κορυφαία αισθητική στο γραφείο σας. Η καμπύλη στήριξης κατανέμει ομοιόμορφα το βάρος των ακουστικών χωρίς να παραμορφώνει το μαξιλαράκι (headband). Κατάλληλη για όλα τα over-ear και on-ear ακουστικά (gaming, studio, audiophile).',
+        id: 'silk-gold-holiday-bundle',
+        name: 'Silk Gold Holiday Bundle (Full Set)',
+        description: 'Ολόκληρη η Χριστουγεννιάτικη Συλλογή Silk Gold μαζί σε προνομιακή τιμή: Japandi Reindeer Duo + Minimalist Tree Trio + Spiral Pop-Up Tree!',
+        longDescription: 'Αποκτήστε και τα 3 best-seller χριστουγεννιάτικα διακοσμητικά της 3DAXIS σε ένα ολοκληρωμένο πολυτελές πακέτο Silk Gold PLA και εξοικονομήστε 7€! Περιλαμβάνει το Japandi Reindeer Duo (Μεγάλος 175mm + Μικρός 135mm), το Minimalist Christmas Tree Trio με slide-in βάση χωρίς κόλλα, και το μαγικό Spiral Pop-Up Christmas Tree. Ιδανικό για ολοκληρωμένη γιορτινή διακόσμηση σαλονιού ή ως εντυπωσιακό δώρο.',
         features: [
-            'Εργονομική καμπύλη στήριξης χωρίς παραμορφώσεις',
-            'Απόλυτη σταθερότητα με χαμηλό κέντρο βάρους',
-            'Εκτύπωση υψηλής ακρίβειας από ανθεκτικό PLA+',
-            'Μοντέρνα ματ υφή & minimal αισθητική'
-        ],
-        specs: {
-            'Υλικό': 'Premium PLA+',
-            'Ύψος': '22 cm',
-            'Βάση': '12 x 10 cm',
-            'Συμβατότητα': 'Universal Over-Ear / On-Ear'
-        },
-        image: '/products/stand.jpg',
-        images: ['/products/stand.jpg'],
-        category: 'functional',
-        section: '3d-printing',
-        isNew: true,
-        isBestSeller: true
-    },
-    {
-        id: 'spiral-popup-christmas-tree',
-        name: 'Spiral Pop-Up Christmas Tree (Pork3D)',
-        description: 'Μαγικό αναδιπλούμενο χριστουγεννιάτικο δέντρο σε Silk Gold PLA. Μεταμορφώνεται από επίπεδο σε 3D δέντρο σε 1 δευτερόλεπτο!',
-        longDescription: 'Ένα από τα πιο εντυπωσιακά print-in-place σχέδια στον κόσμο της 3D εκτύπωσης από τον Pork3D. Τυπώνεται σε επίπεδη μορφή με ομόκεντρους σπειροειδείς δακτυλίους και ανασηκώνεται μαγικά σε ένα πλήρες τρισδιάστατο χριστουγεννιάτικο δέντρο με αστέρι στην κορυφή. Εκτυπωμένο σε πολυτελές Silk Gold PLA με λαμπερή μεταξένια αντανάκλαση.',
-        features: [
-            'Μαγικός pop-up μηχανισμός ενός αγγίγματος',
-            'Print-in-place κατασκευή υψηλής ακρίβειας',
-            'Εκθαμβωτικό Silk Gold PLA φινίρισμα',
-            'Ιδανικό για γιορτινή διακόσμηση γραφείου και σπιτιού'
+            'Japandi Reindeer Duo (2 Τάρανδοι: 175mm & 135mm)',
+            'Minimalist Christmas Tree Trio (3 Δέντρα + Slide-in Βάση)',
+            'Spiral Pop-Up Christmas Tree (15cm Print-in-Place)',
+            'Εξοικονόμηση 7€ σε σχέση με μεμονωμένη αγορά',
+            'Εκτύπωση υψηλής ακρίβειας σε Silk Gold PLA στον Bambu Lab P1S'
         ],
         specs: {
             'Υλικό': 'Silk Gold PLA',
-            'Σχεδιασμός': 'Pork3D Design',
-            'Ύψος (Ανοιχτό)': '15 cm',
-            'Μηχανισμός': 'Spiral Print-in-Place'
+            'Περιεχόμενο': '3 Πλήρη Σετ (6 Τεμάχια)',
+            'Εξοικονόμηση': '7€ (42€ αντί 49€)',
+            'Αποστολή': '24-48h Πανελλαδικά'
         },
-        image: '/products/popup-tree/gold_tree_3d.jpg',
+        image: '/products/reindeer-duo/reindeer_duo_main.jpg',
         images: [
-            '/products/popup-tree/gold_tree_3d.jpg',
-            '/products/popup-tree/gold_tree_flat.jpg',
-            '/products/popup-tree/gold_tree_angle.jpg'
-        ],
-        category: 'art',
-        section: '3d-printing',
-        isNew: true,
-        isBestSeller: true
-    },
-    {
-        id: 'minimalist-christmas-tree-trio',
-        name: 'Minimalist Christmas Tree Trio (Silk Gold)',
-        description: 'Σκανδιναβικό τρίο γεωμετρικών χριστουγεννιάτικων δέντρων σε Silk Gold PLA με κομψή slide-in βάση χωρίς κόλλα.',
-        longDescription: 'Μοντέρνο γιορτινό centerpiece σκανδιναβικής αισθητικής από την C4UStudio. Περιλαμβάνει τρία μοναδικά wireframe γεωμετρικά δέντρα διαφορετικού ύψους με διακοσμητικά αστέρια στην κορυφή, τα οποία κουμπώνουν συρταρωτά σε μία μίνιμαλ παραλληλόγραμμη βάση χωρίς ανάγκη για κόλλα. Εκτυπωμένο σε πολυτελές Silk Gold PLA με εκθαμβωτική μεταλλική λάμψη, ιδανικό για τραπεζαρίες, ράφια, μπουφέδες και γιορτινά δώρα.',
-        features: [
-            '3 μοναδικά γεωμετρικά δέντρα διαφορετικού ύψους',
-            'Έξυπνος slide-in σχεδιασμός χωρίς κόλλα',
-            'Πολυτελής μεταλλική απόχρωση Silk Gold PLA',
-            'Μινιμαλιστική σκανδιναβική αισθητική (Japandi)',
-            'Ιδανικό για holiday table centerpiece & luxury decor'
-        ],
-        specs: {
-            'Υλικό': 'Silk Gold PLA',
-            'Σχεδιασμός': 'C4UStudio',
-            'Περιεχόμενο': '3 Γεωμετρικά Δέντρα + 1 Slide-in Βάση',
-            'Συναρμολόγηση': 'Slide-in (Zero Glue)'
-        },
-        image: '/products/tree-trio/tree_trio_standing.jpg',
-        images: [
+            '/products/reindeer-duo/reindeer_duo_main.jpg',
             '/products/tree-trio/tree_trio_standing.jpg',
-            '/products/tree-trio/tree_trio_flat.jpg',
-            '/products/tree-trio/tree_trio_angle.jpg'
+            '/products/popup-tree/gold_tree_3d.jpg',
+            '/products/reindeer-duo/reindeer_duo_angle.jpg'
         ],
+        price: 42,
+        originalPrice: 49,
         category: 'art',
         section: '3d-printing',
         isNew: true,
@@ -121,7 +73,92 @@ export const PRODUCTS: Product[] = [
             '/products/reindeer-duo/reindeer_duo_angle.jpg',
             '/products/reindeer-duo/reindeer_duo_moody.jpg'
         ],
+        price: 22,
         category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
+        id: 'minimalist-christmas-tree-trio',
+        name: 'Minimalist Christmas Tree Trio (Silk Gold)',
+        description: 'Σκανδιναβικό τρίο γεωμετρικών χριστουγεννιάτικων δέντρων σε Silk Gold PLA με κομψή slide-in βάση χωρίς κόλλα.',
+        longDescription: 'Μοντέρνο γιορτινό centerpiece σκανδιναβικής αισθητικής από την C4UStudio. Περιλαμβάνει τρία μοναδικά wireframe γεωμετρικά δέντρα διαφορετικού ύψους με διακοσμητικά αστέρια στην κορυφή, τα οποία κουμπώνουν συρταρωτά σε μία μίνιμαλ παραλληλόγραμμη βάση χωρίς ανάγκη για κόλλα. Εκτυπωμένο σε πολυτελές Silk Gold PLA με εκθαμβωτική μεταλλική λάμψη, ιδανικό για τραπεζαρίες, ράφια, μπουφέδες και γιορτινά δώρα.',
+        features: [
+            '3 μοναδικά γεωμετρικά δέντρα διαφορετικού ύψους',
+            'Έξυπνος slide-in σχεδιασμός χωρίς κόλλα',
+            'Πολυτελής μεταλλική απόχρωση Silk Gold PLA',
+            'Μινιμαλιστική σκανδιναβική αισθητική (Japandi)',
+            'Ιδανικό για holiday table centerpiece & luxury decor'
+        ],
+        specs: {
+            'Υλικό': 'Silk Gold PLA',
+            'Σχεδιασμός': 'C4UStudio',
+            'Περιεχόμενο': '3 Γεωμετρικά Δέντρα + 1 Slide-in Βάση',
+            'Συναρμολόγηση': 'Slide-in (Zero Glue)'
+        },
+        image: '/products/tree-trio/tree_trio_standing.jpg',
+        images: [
+            '/products/tree-trio/tree_trio_standing.jpg',
+            '/products/tree-trio/tree_trio_flat.jpg',
+            '/products/tree-trio/tree_trio_angle.jpg'
+        ],
+        price: 15,
+        category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
+        id: 'spiral-popup-christmas-tree',
+        name: 'Spiral Pop-Up Christmas Tree (Pork3D)',
+        description: 'Μαγικό αναδιπλούμενο χριστουγεννιάτικο δέντρο σε Silk Gold PLA. Μεταμορφώνεται από επίπεδο σε 3D δέντρο σε 1 δευτερόλεπτο!',
+        longDescription: 'Ένα από τα πιο εντυπωσιακά print-in-place σχέδια στον κόσμο της 3D εκτύπωσης από τον Pork3D. Τυπώνεται σε επίπεδη μορφή με ομόκεντρους σπειροειδείς δακτυλίους και ανασηκώνεται μαγικά σε ένα πλήρες τρισδιάστατο χριστουγεννιάτικο δέντρο με αστέρι στην κορυφή. Εκτυπωμένο σε πολυτελές Silk Gold PLA με λαμπερή μεταξένια αντανάκλαση.',
+        features: [
+            'Μαγικός pop-up μηχανισμός ενός αγγίγματος',
+            'Print-in-place κατασκευή υψηλής ακρίβειας',
+            'Εκθαμβωτικό Silk Gold PLA φινίρισμα',
+            'Ιδανικό για γιορτινή διακόσμηση γραφείου και σπιτιού'
+        ],
+        specs: {
+            'Υλικό': 'Silk Gold PLA',
+            'Σχεδιασμός': 'Pork3D Design',
+            'Ύψος (Ανοιχτό)': '15 cm',
+            'Μηχανισμός': 'Spiral Print-in-Place'
+        },
+        image: '/products/popup-tree/gold_tree_3d.jpg',
+        images: [
+            '/products/popup-tree/gold_tree_3d.jpg',
+            '/products/popup-tree/gold_tree_flat.jpg',
+            '/products/popup-tree/gold_tree_angle.jpg'
+        ],
+        price: 12,
+        category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    // ─── 3D PRINTING PRODUCTS ───
+    {
+        id: 'minimal-headphones-stand',
+        name: 'Minimal Ergonomic Headphone Stand',
+        description: 'Κομψή και σταθερή επιτραπέζια βάση ακουστικών με εργονομική καμπύλη για την προστασία του headband.',
+        longDescription: 'Σχεδιασμένη με μινιμαλιστική γεωμετρία και χαμηλό κέντρο βάρους, η επιτραπέζια βάση της 3DAXIS παρέχει απόλυτη σταθερότητα και κορυφαία αισθητική στο γραφείο σας. Η καμπύλη στήριξης κατανέμει ομοιόμορφα το βάρος των ακουστικών χωρίς να παραμορφώνει το μαξιλαράκι (headband). Κατάλληλη για όλα τα over-ear και on-ear ακουστικά (gaming, studio, audiophile).',
+        features: [
+            'Εργονομική καμπύλη στήριξης χωρίς παραμορφώσεις',
+            'Απόλυτη σταθερότητα με χαμηλό κέντρο βάρους',
+            'Εκτύπωση υψηλής ακρίβειας από ανθεκτικό PLA+',
+            'Μοντέρνα ματ υφή & minimal αισθητική'
+        ],
+        specs: {
+            'Υλικό': 'Premium PLA+',
+            'Ύψος': '22 cm',
+            'Βάση': '12 x 10 cm',
+            'Συμβατότητα': 'Universal Over-Ear / On-Ear'
+        },
+        image: '/products/stand.jpg',
+        images: ['/products/stand.jpg'],
+        category: 'functional',
         section: '3d-printing',
         isNew: true,
         isBestSeller: true

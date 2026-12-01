@@ -95,10 +95,28 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                             <h1 className="text-4xl md:text-5xl font-black text-zinc-900 mb-4 leading-tight">
                                 {product.name}
                             </h1>
-                            <div className="flex items-center gap-4 mb-6">
-                                <span className="text-xl font-bold text-[#F47D35] bg-[#F47D35]/10 px-3.5 py-1.5 rounded-xl border border-[#F47D35]/20">
-                                    Κατόπιν Παραγγελίας
-                                </span>
+                            <div className="flex flex-wrap items-center gap-4 mb-6">
+                                {product.price !== undefined ? (
+                                    <div className="flex items-center gap-3">
+                                        <span className="text-3xl font-black text-[#F47D35] bg-[#F47D35]/10 px-4 py-1.5 rounded-xl border border-[#F47D35]/20">
+                                            {product.price}€
+                                        </span>
+                                        {product.originalPrice && (
+                                            <>
+                                                <span className="text-xl font-bold text-zinc-400 line-through">
+                                                    {product.originalPrice}€
+                                                </span>
+                                                <span className="text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">
+                                                    -{product.originalPrice - product.price}€ BUNDLE
+                                                </span>
+                                            </>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <span className="text-xl font-bold text-[#F47D35] bg-[#F47D35]/10 px-3.5 py-1.5 rounded-xl border border-[#F47D35]/20">
+                                        Κατόπιν Παραγγελίας
+                                    </span>
+                                )}
                                 <div className="h-4 w-px bg-zinc-300" />
                                 <span className="text-zinc-500 uppercase tracking-widest text-sm font-bold">
                                     {product.category}
@@ -127,7 +145,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                                     className="flex-1 py-5 bg-[#F47D35] text-white font-black text-xl rounded-2xl flex items-center justify-center gap-3 hover:bg-[#e06c27] transition-all hover:scale-[1.02] shadow-xl shadow-[#F47D35]/25"
                                 >
                                     <ShoppingBag className="w-6 h-6" />
-                                    Ζήτησε Προσφορά / Παραγγελία
+                                    {product.price !== undefined ? `Παραγγελία Τώρα — ${product.price}€` : 'Ζήτησε Προσφορά / Παραγγελία'}
                                 </button>
                                 <Link
                                     href="/contact"

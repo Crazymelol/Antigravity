@@ -165,9 +165,22 @@ function ProductCard({ product, index, section }: { product: Product; index: num
                     <h3 className={`text-lg font-bold text-white group-hover:${accentColor} transition-colors leading-tight`}>
                         {product.name}
                     </h3>
-                    <span className="text-zinc-400 font-medium text-xs bg-white/10 px-2.5 py-1 rounded-lg shrink-0 border border-white/5 whitespace-nowrap">
-                        Κατόπιν Παραγγελίας
-                    </span>
+                    {product.price !== undefined ? (
+                        <div className="flex items-baseline gap-1.5 shrink-0">
+                            {product.originalPrice && (
+                                <span className="text-zinc-500 line-through text-xs font-semibold">
+                                    {product.originalPrice}€
+                                </span>
+                            )}
+                            <span className="text-[#F47D35] font-black text-base bg-[#F47D35]/15 px-2.5 py-0.5 rounded-lg border border-[#F47D35]/30 whitespace-nowrap">
+                                {product.price}€
+                            </span>
+                        </div>
+                    ) : (
+                        <span className="text-zinc-400 font-medium text-xs bg-white/10 px-2.5 py-1 rounded-lg shrink-0 border border-white/5 whitespace-nowrap">
+                            Κατόπιν Παραγγελίας
+                        </span>
+                    )}
                 </div>
 
                 <p className="text-zinc-400 text-sm leading-relaxed mb-5 line-clamp-2 flex-1">
