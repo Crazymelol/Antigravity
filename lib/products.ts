@@ -50,6 +50,36 @@ export const PRODUCTS: Product[] = [
         isBestSeller: true
     },
     {
+        id: 'meshed-angel-led-lantern',
+        name: 'Meshed Angel LED Lantern — Large (Silk Gold)',
+        description: 'Εντυπωσιακός διάτρητος χριστουγεννιάτικος άγγελος 22.5cm σε Silk Gold PLA που φωτίζει με LED ρεσώ και ρίχνει διαμαντένιες σκιές!',
+        longDescription: 'Ένα μοναδικό χριστουγεννιάτικο φωτιστικό-γλυπτό (Large έκδοση 22.5cm) από τη Maxx Design, εκτυπωμένο σε πολυτελές Silk Gold PLA στον Bambu Lab P1S. Το λεπτομερές διαμαντένιο πλέγμα (meshed geometry) επιτρέπει στο ζεστό φως ενός απλού LED ρεσώ μπαταρίας να διαπερνά το σώμα και το κεφάλι του αγγέλου, δημιουργώντας μια μαγική κεχριμπαρένια λάμψη και εντυπωσιακές σκιές πάνω στα φτερά και τον χώρο σας. Ιδανικό για γιορτινή διακόσμηση και luxury δώρο.',
+        features: [
+            'Επιβλητικό μέγεθος Large (~22.5 cm ύψος) με χρυσό φωτοστέφανο',
+            'Διάτρητο διαμαντένιο πλέγμα για μαγικές σκιές με 1 απλό LED ρεσώ',
+            'Πολυτελές Silk Gold PLA φινίρισμα που λάμπει σαν κεχριμπαρένιο γυαλί',
+            'Μηδενική θερμότητα — χρήση αποκλειστικά με LED ρεσώ μπαταρίας',
+            'Εντυπωσιακό χριστουγεννιάτικο δώρο & centerpiece'
+        ],
+        specs: {
+            'Υλικό': 'Silk Gold PLA',
+            'Σχεδιασμός': 'Maxx Design',
+            'Μέγεθος': 'Large (~22.5 cm)',
+            'Φωτισμός': 'Συμβατό με LED Ρεσώ (έως 40mm)'
+        },
+        image: '/products/meshed-angel/angel_glow_main.jpg',
+        images: [
+            '/products/meshed-angel/angel_glow_main.jpg',
+            '/products/meshed-angel/angel_bokeh.jpg',
+            '/products/meshed-angel/angel_detail.jpg'
+        ],
+        price: 20,
+        category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
         id: 'japandi-reindeer-duo',
         name: 'Japandi Reindeer Duo (Silk Gold Set)',
         description: 'Πολυτελές σετ δύο χριστουγεννιάτικων ταράνδων (μεγάλος & μικρός) σε Silk Gold PLA με ribbed σκανδιναβική γεωμετρία.',
