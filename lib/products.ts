@@ -80,6 +80,36 @@ export const PRODUCTS: Product[] = [
         isBestSeller: true
     },
     {
+        id: 'bubble-led-tealight-holder',
+        name: 'Bubble LED Tealight Holder — Ceramic Fuzzy Texture (Silk Gold)',
+        description: 'Πολυτελές χριστουγεννιάτικο κηροπήγιο ρεσώ σε Silk Gold PLA με ανάγλυφη fuzzy ceramic υφή που μοιάζει με σφυρήλατο χρυσό!',
+        longDescription: 'Ένα εκλεπτυσμένο, cozy κηροπήγιο ρεσώ εκτυπωμένο σε πολυτελές Silk Gold PLA με ειδική fuzzy skin τεχνολογία στον Bambu Lab P1S που χαρίζει υφή χειροποίητου κεραμικού και σφυρήλατου χρυσού. Το φως του LED ρεσώ αγκαλιάζει τις χρυσές φυσαλίδες από μέσα προς τα έξω, δημιουργώντας ζεστή γιορτινή ατμόσφαιρα στο τραπέζι, το τζάκι ή το κομοδίνο. Ιδανικό για οικονομικό luxury δώρο — μόνο €12 (ή σετ 2 τεμαχίων €20 κατόπιν παραγγελίας).',
+        features: [
+            'Μοναδική fuzzy ceramic υφή που μοιάζει με χειροποίητο σφυρήλατο χρυσό',
+            'Εκτυπωμένο σε πολυτελές Silk Gold PLA στον Bambu Lab P1S',
+            'Ζεστή κεχριμπαρένια αντανάκλαση φωτός στο εσωτερικό χείλος',
+            'Συμβατό με όλα τα στάνταρ LED ρεσώ μπαταρίας (έως 40mm)',
+            'Ιδανικό για γιορτινό τραπέζι, σαλόνι & Secret Santa δώρο'
+        ],
+        specs: {
+            'Υλικό': 'Silk Gold PLA (Fuzzy Ceramic Finish)',
+            'Διάμετρος Ρεσώ': 'Στάνταρ LED Ρεσώ (έως 40mm)',
+            'Χρήση': 'Συνιστάται αποκλειστικά LED ρεσώ μπαταρίας',
+            'Αποστολή': '24-48h Πανελλαδικά'
+        },
+        image: '/products/bubble-tealight/bubble_glow_closeup.jpg',
+        images: [
+            '/products/bubble-tealight/bubble_glow_closeup.jpg',
+            '/products/bubble-tealight/bubble_glow_main.jpg',
+            '/products/bubble-tealight/bubble_glow_top.jpg'
+        ],
+        price: 12,
+        category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
         id: 'japandi-reindeer-duo',
         name: 'Japandi Reindeer Duo (Silk Gold Set)',
         description: 'Πολυτελές σετ δύο χριστουγεννιάτικων ταράνδων (μεγάλος & μικρός) σε Silk Gold PLA με ribbed σκανδιναβική γεωμετρία.',
