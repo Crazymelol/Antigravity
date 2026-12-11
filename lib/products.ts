@@ -80,6 +80,36 @@ export const PRODUCTS: Product[] = [
         isBestSeller: true
     },
     {
+        id: 'stella-star-holiday-tray',
+        name: '3DAXIS Stella — 8-Pointed Ribbed Star Holiday Dish & Tray (Silk Gold)',
+        description: 'Αποκλειστικό 2-σε-1 σχέδιο 3DAXIS Original! Πολυτελές 8-άκτινο χριστουγεννιάτικο αστέρι-δίσκος 20cm για σοκολατάκια, μελομακάρονα, κλειδιά & LED ρεσώ!',
+        longDescription: 'Το 2ο 100% αυθεντικό σχέδιο της 3DAXIS.gr συνδυάζει χριστουγεννιάτικη πολυτέλεια και καθημερινή λειτουργικότητα. Το 8-άκτινο αστέρι Βηθλεέμ (διάμετρος 20.3 cm) διαθέτει 80 λεπτές κάθετες Japandi ραβδώσεις εξωτερικά που αντανακλούν εκθαμβωτικά το φως σε Silk Gold PLA, λείο εσωτερικό για εύκολο καθάρισμα και κεντραρισμένο δαχτυλίδι 41.5 mm στη βάση. Χρησιμοποιήστε το ως γιορτινό δίσκο σερβιρίσματος για σοκολατάκια, ξηρούς καρπούς και μελομακάρονα με LED ρεσώ στο κέντρο, ή ως κομψό δίσκο εισόδου για κλειδιά και ρολόγια όλο τον χρόνο.',
+        features: [
+            '100% Αυθεντικό & Αποκλειστικό σχέδιο 3DAXIS Original',
+            'Εντυπωσιακό 8-άκτινο αστέρι 20.3 cm με 80 κάθετες Japandi ραβδώσεις',
+            '2-σε-1 χρήση: Δίσκος κεράσματος/κλειδιών + κεντρική υποδοχή 41.5mm για LED ρεσώ',
+            'Πολυτελές Silk Gold PLA φινίρισμα υψηλής ακρίβειας στον Bambu Lab P1S',
+            'Ιδανικό χριστουγεννιάτικο δώρο & centerpiece γιορτινού τραπεζιού'
+        ],
+        specs: {
+            'Υλικό': 'Silk Gold PLA',
+            'Σχεδιασμός': '3DAXIS.gr Original (Exclusive)',
+            'Διαστάσεις': '20.3 × 20.3 × 4.0 cm',
+            'Κεντρική Υποδοχή': '41.5 mm (για στάνταρ LED Ρεσώ)'
+        },
+        image: '/products/stella-star-tray/stella_holiday.jpg',
+        images: [
+            '/products/stella-star-tray/stella_holiday.jpg',
+            '/products/stella-star-tray/stella_keys.jpg',
+            '/products/stella-star-tray/stella_hero.jpg'
+        ],
+        price: 22,
+        category: 'functional',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
         id: 'meshed-angel-led-lantern',
         name: 'Meshed Angel LED Lantern — Large (Silk Gold)',
         description: 'Εντυπωσιακός διάτρητος χριστουγεννιάτικος άγγελος 22.5cm σε Silk Gold PLA που φωτίζει με LED ρεσώ και ρίχνει διαμαντένιες σκιές!',
