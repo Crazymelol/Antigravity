@@ -50,6 +50,36 @@ export const PRODUCTS: Product[] = [
         isBestSeller: true
     },
     {
+        id: 'aura-helical-led-lantern',
+        name: '3DAXIS Aura — Helical Diamond LED Lantern (Silk Gold Original)',
+        description: 'Αποκλειστικό δικό μας σχέδιο 3DAXIS Original! Στριφτό διαμαντένιο φανάρι LED σε Silk Gold PLA που ρίχνει μαγικές γεωμετρικές σκιές 360° στο σκοτάδι!',
+        longDescription: 'Το πρώτο 100% αυθεντικό σχέδιο της 3DAXIS.gr! 28 ελικοειδείς ανάγλυφες νευρώσεις ανεβαίνουν συμμετρικά από τη στιβαρή βάση και κλείνουν σε 14 διαμαντένιες αψίδες κάτω από ένα χρυσό στεφάνι, δημιουργώντας εκθαμβωτικά γεωμετρικά μοτίβα φωτός σε όλο το τραπέζι και τους τοίχους. Διαθέτει ενσωματωμένη κεντραρισμένη υποδοχή (41.5mm) για κάθε στάνταρ LED ρεσώ μπαταρίας. Ιδανικό τόσο για χριστουγεννιάτικη διακόσμηση και luxury δώρο όσο και για μοντέρνο σαλόνι όλο τον χρόνο.',
+        features: [
+            '100% Αυθεντικό & Αποκλειστικό σχέδιο 3DAXIS Original',
+            '28 ελικοειδείς νευρώσεις που ρίχνουν διαμαντένιες σκιές 360°',
+            'Ενσωματωμένη υποδοχή 41.5mm για εύκολη τοποθέτηση στάνταρ LED ρεσώ',
+            'Πολυτελές Silk Gold PLA φινίρισμα υψηλής ακρίβειας στον Bambu Lab P1S',
+            'Διαχρονικό luxury design για Χριστούγεννα και όλο τον χρόνο'
+        ],
+        specs: {
+            'Υλικό': 'Silk Gold PLA',
+            'Σχεδιασμός': '3DAXIS.gr Original (Exclusive)',
+            'Διαστάσεις': '11.2 × 11.1 × 14.0 cm',
+            'Φωτισμός': 'Αποκλειστικά LED Ρεσώ (έως 40mm)'
+        },
+        image: '/products/aura-lantern/aura_wood.jpg',
+        images: [
+            '/products/aura-lantern/aura_wood.jpg',
+            '/products/aura-lantern/aura_slate.jpg',
+            '/products/aura-lantern/aura_macro.jpg'
+        ],
+        price: 24,
+        category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
         id: 'meshed-angel-led-lantern',
         name: 'Meshed Angel LED Lantern — Large (Silk Gold)',
         description: 'Εντυπωσιακός διάτρητος χριστουγεννιάτικος άγγελος 22.5cm σε Silk Gold PLA που φωτίζει με LED ρεσώ και ρίχνει διαμαντένιες σκιές!',
