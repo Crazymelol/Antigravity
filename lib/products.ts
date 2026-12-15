@@ -140,6 +140,36 @@ export const PRODUCTS: Product[] = [
         isBestSeller: true
     },
     {
+        id: 'mini-tealight-lantern-gold',
+        name: 'Mini Meshed Tea Light Lantern — Silk Gold (Maxx Design)',
+        description: 'Πολυτελές διάτρητο χρυσό φαναράκι LED σε Silk Gold PLA που ρίχνει διαμαντένιες σκιές στο σκοτάδι! Ιδανικό για Χριστούγεννα και όλο τον χρόνο.',
+        longDescription: 'Ένα πανέμορφο, ατμοσφαιρικό μίνι φαναράκι LED από τη Maxx Design (τον δημιουργό του best-seller Αγγέλου μας!), εκτυπωμένο με ακρίβεια σε πολυτελές Silk Gold PLA στον Bambu Lab P1S. Το διαμαντένιο πλέγμα επιτρέπει στο ζεστό φως ενός απλού LED ρεσώ μπαταρίας να ρίχνει μαγικές γεωμετρικές σκιές σε όλο το τραπέζι και τον χώρο σας. Με κομψό διάτρητο καπάκι και στιβαρή βάση, ταιριάζει τέλεια τόσο στη γιορτινή διακόσμηση όσο και σε κάθε μοντέρνο σαλόνι όλο τον χρόνο — μόνο €15 (ή ζευγάρι 2 τεμ. €26!).',
+        features: [
+            'Διάτρητο διαμαντένιο πλέγμα που ρίχνει ζεστές γεωμετρικές σκιές',
+            'Πολυτελές Silk Gold PLA φινίρισμα στον Bambu Lab P1S',
+            'Σχεδιασμός Maxx Design — από τον δημιουργό του viral Meshed Angel',
+            'Μηδενική θερμότητα — χρήση αποκλειστικά με στάνταρ LED ρεσώ (έως 40mm)',
+            'Ιδανικό χριστουγεννιάτικο & everyday δώρο (15€ ή ζευγάρι 26€)'
+        ],
+        specs: {
+            'Υλικό': 'Silk Gold PLA',
+            'Σχεδιασμός': 'Maxx Design',
+            'Φωτισμός': 'Συμβατό με LED Ρεσώ (έως 40mm)',
+            'Αποστολή': '24-48h Πανελλαδικά'
+        },
+        image: '/products/mini-lantern/lantern_wood.jpg',
+        images: [
+            '/products/mini-lantern/lantern_wood.jpg',
+            '/products/mini-lantern/lantern_slate.jpg',
+            '/products/mini-lantern/lantern_real.jpg'
+        ],
+        price: 15,
+        category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
         id: 'bubble-led-tealight-holder',
         name: 'Bubble LED Tealight Holder — Ceramic Fuzzy Texture (Silk Gold)',
         description: 'Πολυτελές χριστουγεννιάτικο κηροπήγιο ρεσώ σε Silk Gold PLA με ανάγλυφη fuzzy ceramic υφή που μοιάζει με σφυρήλατο χρυσό!',
