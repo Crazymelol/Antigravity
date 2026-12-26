@@ -31,13 +31,16 @@ export function Navbar() {
     const pathname = usePathname();
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-zinc-200 shadow-sm text-zinc-900">
+        <header className="fixed top-0 left-0 right-0 z-50 bg-[#08090f]/92 backdrop-blur-md border-b border-amber-400/20 shadow-lg text-white">
             <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
                 {/* Logo */}
                 <Link href="/" className="flex items-center gap-3 group">
-                    <img src="/logo.jpg" alt="3DAXIS" className="h-9 w-auto rounded-lg shadow-sm" />
-                    <span className="font-black text-lg tracking-tight text-zinc-900 group-hover:text-[#2B6FA0] transition-colors">
-                        3DAXIS<span className="text-[#F47D35]">.gr</span>
+                    <img src="/logo.jpg" alt="3DAXIS" className="h-9 w-auto rounded-lg shadow-sm ring-1 ring-amber-400/30" />
+                    <span className="font-black text-lg tracking-tight text-white group-hover:text-amber-300 transition-colors">
+                        3DAXIS<span className="text-amber-400">.gr</span>
+                    </span>
+                    <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black tracking-widest uppercase bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                        2027
                     </span>
                 </Link>
 
@@ -49,10 +52,10 @@ export function Navbar() {
                             <Link
                                 key={link.href}
                                 href={link.href}
-                                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                                     isActive
-                                        ? 'bg-[#2B6FA0]/10 text-[#2B6FA0] font-bold'
-                                        : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100'
+                                        ? 'bg-amber-400/15 text-amber-300 font-bold'
+                                        : 'text-zinc-300 hover:text-white hover:bg-white/10'
                                 }`}
                             >
                                 {link.label}
@@ -61,13 +64,13 @@ export function Navbar() {
                     })}
 
                     {/* Social quick links */}
-                    <div className="flex items-center gap-1 ml-3 border-l border-zinc-200 pl-3">
+                    <div className="flex items-center gap-1 ml-3 border-l border-white/15 pl-3">
                         <a
                             href="https://www.instagram.com/3daxis.gr/"
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Instagram @3daxis.gr"
-                            className="p-2 text-zinc-600 hover:text-[#E1306C] hover:bg-zinc-100 rounded-lg transition-colors"
+                            className="p-2 text-zinc-300 hover:text-amber-300 hover:bg-white/10 rounded-lg transition-colors"
                         >
                             <InstagramIcon />
                         </a>
@@ -76,7 +79,7 @@ export function Navbar() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="TikTok @3daxis.gr3"
-                            className="p-2 text-zinc-600 hover:text-black hover:bg-zinc-100 rounded-lg transition-colors"
+                            className="p-2 text-zinc-300 hover:text-amber-300 hover:bg-white/10 rounded-lg transition-colors"
                         >
                             <TikTokIcon />
                         </a>
@@ -84,7 +87,7 @@ export function Navbar() {
 
                     <Link
                         href="/contact"
-                        className="ml-3 px-5 py-2 bg-[#F47D35] text-white text-sm font-bold rounded-lg hover:bg-[#e06c27] transition-colors shadow-sm"
+                        className="ml-3 px-5 py-2 bg-gradient-to-r from-amber-400 to-yellow-500 text-zinc-950 text-sm font-black rounded-lg hover:from-amber-300 hover:to-yellow-400 transition-colors shadow-md"
                     >
                         Ζήτα Προσφορά
                     </Link>
@@ -92,7 +95,7 @@ export function Navbar() {
 
                 {/* Mobile hamburger */}
                 <button
-                    className="md:hidden p-2 text-zinc-700 hover:text-zinc-900 transition-colors"
+                    className="md:hidden p-2 text-zinc-200 hover:text-amber-300 transition-colors"
                     onClick={() => setOpen(!open)}
                     aria-label="Toggle menu"
                 >
@@ -107,7 +110,7 @@ export function Navbar() {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden overflow-hidden border-t border-zinc-200 bg-white"
+                        className="md:hidden overflow-hidden border-t border-amber-400/20 bg-[#0b0d16]"
                     >
                         <nav className="flex flex-col p-4 gap-1">
                             {NAV_LINKS.map((link) => {
@@ -117,10 +120,10 @@ export function Navbar() {
                                         key={link.href}
                                         href={link.href}
                                         onClick={() => setOpen(false)}
-                                        className={`px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                                        className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                                             isActive
-                                                ? 'bg-[#F47D35]/10 text-[#F47D35] font-bold'
-                                                : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100'
+                                                ? 'bg-amber-400/15 text-amber-300 font-bold'
+                                                : 'text-zinc-200 hover:text-white hover:bg-white/10'
                                         }`}
                                     >
                                         {link.label}
@@ -129,12 +132,12 @@ export function Navbar() {
                             })}
                             
                             {/* Mobile Socials */}
-                            <div className="flex items-center gap-2 pt-3 mt-2 border-t border-zinc-200">
+                            <div className="flex items-center gap-2 pt-3 mt-2 border-t border-white/10">
                                 <a
                                     href="https://www.instagram.com/3daxis.gr/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-zinc-100 text-zinc-800 rounded-lg text-sm font-bold hover:bg-zinc-200"
+                                    className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-white/10 text-white rounded-lg text-sm font-bold hover:bg-white/15"
                                 >
                                     <InstagramIcon /> Instagram
                                 </a>
@@ -142,7 +145,7 @@ export function Navbar() {
                                     href="https://www.tiktok.com/@3daxis.gr3"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-zinc-100 text-zinc-800 rounded-lg text-sm font-bold hover:bg-zinc-200"
+                                    className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-white/10 text-white rounded-lg text-sm font-bold hover:bg-white/15"
                                 >
                                     <TikTokIcon /> TikTok
                                 </a>
@@ -151,7 +154,7 @@ export function Navbar() {
                             <Link
                                 href="/contact"
                                 onClick={() => setOpen(false)}
-                                className="mt-2 px-4 py-3 bg-[#F47D35] text-white text-sm font-bold rounded-lg text-center hover:bg-[#e06c27] transition-colors shadow-sm"
+                                className="mt-2 px-4 py-3 bg-gradient-to-r from-amber-400 to-yellow-500 text-zinc-950 text-sm font-black rounded-lg text-center hover:from-amber-300 hover:to-yellow-400 transition-colors shadow-sm"
                             >
                                 Ζήτα Προσφορά
                             </Link>

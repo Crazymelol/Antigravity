@@ -89,3 +89,25 @@ input[type='range']::-webkit-slider-thumb:hover {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
+
+/* New Year 2027 Midnight & Champagne Gold accents (reduced-motion safe) */
+@keyframes goldFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.9;
+  }
+}
+
+.nye-gold-orb {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nye-gold-orb {
+    animation: goldFloat 6s ease-in-out infinite;
+  }
+}
