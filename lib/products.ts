@@ -16,6 +16,95 @@ export type Product = {
 };
 
 export const PRODUCTS: Product[] = [
+    // ─── NEW YEAR 2027 & GAMING COLLECTION ───
+    {
+        id: 'happy-new-year-2027-gold',
+        name: 'Χρυσό 3D "Happy New Year" Διακοσμητικό Τραπεζιού 2027 (Silk Gold)',
+        description: 'Εντυπωσιακό αυτοστήρικτο 3D lettering "Happy New Year" σε μεταλλικό Silk Gold PLA — το απόλυτο centerpiece για το Πρωτοχρονιάτικο τραπέζι 2027!',
+        longDescription: 'Υποδεχτείτε το 2027 με στυλ! Αυτό το αυτοστήρικτο 3D διακοσμητικό "Happy New Year" συνδυάζει στιβαρά κεφαλαία γράμματα με ανάγλυφη καλλιγραφική γραμματοσειρά, εκτυπωμένο σε πολυτελές μεταλλικό Silk Gold PLA στον Bambu Lab P1S. Στέκεται σταθερά στο γιορτινό τραπέζι, το μπουφέ ή το σαλόνι και αντανακλά υπέροχα το φως των κεριών και των γιορτινών λαμπιονιών.',
+        features: [
+            'Αυτοστήρικτο 3D lettering υψηλής ακρίβειας (~19 cm πλάτος)',
+            'Πολυτελές μεταλλικό Silk Gold PLA φινίρισμα στον Bambu Lab P1S',
+            'Ιδανικό για το Πρωτοχρονιάτικο τραπέζι, ρεβεγιόν & δώρο 2027',
+            'Άμεσα διαθέσιμο για παράδοση Αθήνα ή αποστολή Box Now πανελλαδικά'
+        ],
+        specs: {
+            'Υλικό': 'Silk Gold PLA',
+            'Πλάτος': '~19 cm',
+            'Κατασκευή': 'Bambu Lab P1S (0.2mm)',
+            'Αποστολή': '24-48h Πανελλαδικά'
+        },
+        image: '/products/happy-new-year/hny_front.jpg',
+        images: [
+            '/products/happy-new-year/hny_front.jpg',
+            '/products/happy-new-year/hny_bokeh.jpg',
+            '/products/happy-new-year/hny_angle.jpg'
+        ],
+        price: 15,
+        category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
+        id: 'new-year-party-glasses-gold',
+        name: 'Χρυσά 3D Γυαλιά Πρωτοχρονιάς "NEW YEAR" (Silk Gold)',
+        description: 'Εντυπωσιακά χρυσά 3D γυαλιά "NEW YEAR" για το ρεβεγιόν και τις φωτογραφίες της Πρωτοχρονιάς 2027! €10 το ζευγάρι ή πακέτο 4 τεμ. €32.',
+        longDescription: 'Κάντε το ρεβεγιόν του 2027 αξέχαστο με τα χρυσά 3D-printed γυαλιά "NEW YEAR" σε μεταλλικό Silk Gold PLA! Ελαφριά, ανθεκτικά και με γιορτινά σύμβολα (σαμπάνια, καπέλο πάρτι, ρολόι), είναι ιδανικά για φωτογραφίες, TikTok βίντεο και παρέες. Διαθέσιμα μεμονωμένα (€10) ή σε προνομιακό πακέτο 4 τεμαχίων (€32).',
+        features: [
+            'Πολυτελές μεταλλικό Silk Gold PLA φινίρισμα',
+            'Ελαφριά & άνετη εφαρμογή για ρεβεγιόν και party photos',
+            'Ειδική τιμή πακέτου παρέας: 4 τεμάχια μόνο €32',
+            'Άμεση παράδοση Αθήνα & αποστολή Box Now σε όλη την Ελλάδα'
+        ],
+        specs: {
+            'Υλικό': 'Silk Gold PLA',
+            'Τιμή Πακέτου': '4 τεμ. = €32 (€8/τεμ.)',
+            'Κατασκευή': 'Bambu Lab P1S',
+            'Αποστολή': '24-48h Πανελλαδικά'
+        },
+        image: '/products/new-year-glasses/glasses_front.jpg',
+        images: [
+            '/products/new-year-glasses/glasses_front.jpg',
+            '/products/new-year-glasses/glasses_angle.jpg',
+            '/products/new-year-glasses/glasses_closeup.jpg'
+        ],
+        price: 10,
+        category: 'wearable',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
+        id: 'wavedock-ps-portal-stand',
+        name: '3DAXIS WaveDock — PS5 PlayStation Portal Stand (Matte White)',
+        description: 'Αποκλειστικό σχέδιο 3DAXIS Original! Εργονομική βάση PS5 White για PlayStation Portal με ανάγλυφα △ ○ × □ και ανοιχτή αψίδα USB-C που δεν χαλάει το καλώδιο!',
+        longDescription: 'Σχεδιασμένη αποκλειστικά από την 3DAXIS.gr σε εργοστασιακό PS5 Matte White στυλ με οργανικές καμπύλες, ανάγλυφα gaming σύμβολα (△ ○ × □) πάντα ορατά κάτω από την οθόνη και 4 πίσω diffuser γρίλιες. Η ανοιχτή 48mm αψίδα στο κέντρο επιτρέπει να κουμπώνετε ελεύθερα οποιοδήποτε καλώδιο USB-C (γνήσιο Sony ή 90°) και ακουστικά 3.5mm χωρίς να σφηνώνει ή να τραυματίζει ποτέ το βύσμα.',
+        features: [
+            '100% Αυθεντικό σχέδιο 3DAXIS Original σε εργοστασιακό PS5 Matte White',
+            'Ανάγλυφα σύμβολα △ ○ × □ μπροστά — ορατά ακόμα και με το Portal πάνω στη βάση',
+            'Ανοιχτή αψίδα USB-C & 3.5mm (48mm) — μηδενική καταπόνηση στο καλώδιο φόρτισης',
+            'Σταθερή εργονομική κλίση 16° (χωράει Portal με ή χωρίς λεπτή θήκη)',
+            'Εκτύπωση υψηλής ακρίβειας στον Bambu Lab P1S'
+        ],
+        specs: {
+            'Υλικό': 'Matte White PLA (PS5 White)',
+            'Συμβατότητα': 'PlayStation Portal (όλες οι εκδόσεις)',
+            'Διαστάσεις': '15.6 × 9.9 × 8.9 cm',
+            'Σχεδιασμός': '3DAXIS.gr Original'
+        },
+        image: '/products/wavedock-portal/wavedock_hero.jpg',
+        images: [
+            '/products/wavedock-portal/wavedock_hero.jpg',
+            '/products/wavedock-portal/wavedock_front.jpg',
+            '/products/wavedock-portal/wavedock_rear.jpg'
+        ],
+        price: 18,
+        category: 'functional',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
     // ─── SILK GOLD CHRISTMAS COLLECTION ───
     {
         id: 'silk-gold-holiday-bundle',
