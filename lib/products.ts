@@ -76,6 +76,36 @@ export const PRODUCTS: Product[] = [
         isBestSeller: true
     },
     {
+        id: 'gta6-lucia-jason-ledge-sitters',
+        name: 'GTA 6 — Lucia & Jason Ledge Sitters (Σετ 2 Συλλεκτικές 3D Φιγούρες)',
+        description: 'Το πιο viral GTA 6 συλλεκτικό σετ! Lucia & Jason σε καθιστή πόζα για το χείλος της οθόνης, του ραφιού ή πάνω στο PS5 σου — σε PS5 Electric Blue PLA.',
+        longDescription: 'Φέρε το hype του GTA VI (Vice City) στο gaming setup σου! Το σετ περιλαμβάνει και τις 2 υπερ-λεπτομερείς 3D-printed φιγούρες (Lucia Caminos & Jason Duval) σχεδιασμένες να κάθονται σταθερά στο χείλος της οθόνης, του γραφείου, της βιβλιοθήκης ή του PS5 σου. Εκτυπωμένες σε υψηλή ανάλυση 0.16mm στον Bambu Lab P1S σε εντυπωσιακό PS5 Electric Blue PLA (διαθέσιμες και σε Matte White ή Silk Gold κατόπιν παραγγελίας).',
+        features: [
+            'Σετ 2 συλλεκτικών φιγούρων: Lucia & Jason (GTA 6 Edition)',
+            'Ειδικός σχεδιασμός "Ledge Sitter" — κάθονται τέλεια σε οθόνη, ράφι ή PS5',
+            'Υπερ-υψηλή λεπτομέρεια 0.16mm (Bambu Lab P1S)',
+            'Χρώμα: PS5 Electric Blue PLA (ή Matte White / Silk Gold κατόπιν παραγγελίας)',
+            'Ιδανικό gaming δώρο — αποστολή πανελλαδικά ή παραλαβή από Βριλήσσια / Αθήνα'
+        ],
+        specs: {
+            'Σετ': '2 Φιγούρες (Lucia & Jason)',
+            'Υλικό': 'PS5 Electric Blue PLA (0.16mm)',
+            'Διαστάσεις': '~7.5 × 5.8 × 10.5 cm έκαστη',
+            'Τοποθέτηση': 'Οθόνη, ράφι, γραφείο, PS5'
+        },
+        image: '/products/gta6-ledge/gta6_hero.jpg',
+        images: [
+            '/products/gta6-ledge/gta6_hero.jpg',
+            '/products/gta6-ledge/gta6_front.jpg',
+            '/products/gta6-ledge/gta6_closeup.jpg'
+        ],
+        price: 16,
+        category: 'decor',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
         id: 'ps5-champions-league-dual-stand',
         name: 'PS5 Champions League Dual Controller Stand — Charging Edition (PS5 Blue)',
         description: 'Διπλή 3D-printed βάση PS5 DualSense "UEFA Champions League" με δικό μας κρυφό εσωτερικό κανάλι φόρτισης USB-C μέσα στην μπάλα! Τέλειο για FIFA / EA FC 26 βραδιές.',
