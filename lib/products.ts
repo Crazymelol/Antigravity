@@ -100,7 +100,7 @@ export const PRODUCTS: Product[] = [
             '/products/gta6-ledge/gta6_closeup.jpg'
         ],
         price: 16,
-        category: 'decor',
+        category: 'art',
         section: '3d-printing',
         isNew: true,
         isBestSeller: true
