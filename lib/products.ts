@@ -76,6 +76,37 @@ export const PRODUCTS: Product[] = [
         isBestSeller: true
     },
     {
+        id: 'ps5-champions-league-dual-stand',
+        name: 'PS5 Champions League Dual Controller Stand — Charging Edition (PS5 Blue)',
+        description: 'Διπλή 3D-printed βάση PS5 DualSense "UEFA Champions League" με δικό μας κρυφό εσωτερικό κανάλι φόρτισης USB-C μέσα στην μπάλα! Τέλειο για FIFA / EA FC 26 βραδιές.',
+        longDescription: 'Η απόλυτη βάση για κάθε PS5 & football gamer! Χωράει 2 χειριστήρια PS5 DualSense ταυτόχρονα και διαθέτει την ειδική τροποποίηση της 3DAXIS.gr με κεντρική διπλή θύρα USB-C και κρυφό εσωτερικό κανάλι που βγάζει τα καλώδια φόρτισης αόρατα από το πίσω μέρος της βάσης — χωρίς ακαταστασία στο γραφείο. Τυπωμένη σε εντυπωσιακό PS5 Electric Blue PLA (διαθέσιμη και σε Matte White κατόπιν παραγγελίας) με ανάγλυφη υφή UEFA Champions League & Ultimate Team.',
+        features: [
+            'Κρατάει & φορτίζει 2 χειριστήρια PS5 DualSense ταυτόχρονα',
+            'Custom εσωτερικό κρυφό κανάλι φόρτισης USB-C + πίσω έξοδος βάσης (0 μπερδεμένα καλώδια)',
+            'Ανάγλυφη υφή UEFA Champions League & Ultimate Team σε PS5 Electric Blue PLA',
+            'Διαθέσιμη και σε Matte White κατόπιν παραγγελίας',
+            'Στιβαρή επίπεδη βάση (18.4 × 18.4 × 16 cm) — εκτύπωση ακριβείας σε Bambu Lab P1S'
+        ],
+        specs: {
+            'Υλικό': 'PS5 Electric Blue PLA (ή Matte White)',
+            'Συμβατότητα': '2× PS5 DualSense Controllers',
+            'Διαστάσεις': '18.4 × 18.4 × 16.0 cm',
+            'Φόρτιση': 'Κρυφό εσωτερικό κανάλι USB-C (3DAXIS Mod)'
+        },
+        image: '/products/ps5-ucl-stand/ucl_real_1.jpg',
+        images: [
+            '/products/ps5-ucl-stand/ucl_real_1.jpg',
+            '/products/ps5-ucl-stand/ucl_real_2.jpg',
+            '/products/ps5-ucl-stand/ucl_real_3.jpg',
+            '/products/ps5-ucl-stand/ucl_real_4.jpg'
+        ],
+        price: 25,
+        category: 'functional',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
+    {
         id: 'wavedock-ps-portal-stand',
         name: '3DAXIS WaveDock — PS5 PlayStation Portal Stand (White & PS5 Blue)',
         description: 'Αποκλειστικό σχέδιο 3DAXIS Original! Εργονομική βάση PS5 White & Blue για PlayStation Portal με ανάγλυφα △ ○ × □ και ανοιχτή αψίδα USB-C που δεν χαλάει το καλώδιο!',
