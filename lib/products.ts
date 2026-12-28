@@ -77,27 +77,28 @@ export const PRODUCTS: Product[] = [
     },
     {
         id: 'wavedock-ps-portal-stand',
-        name: '3DAXIS WaveDock — PS5 PlayStation Portal Stand (Matte White)',
-        description: 'Αποκλειστικό σχέδιο 3DAXIS Original! Εργονομική βάση PS5 White για PlayStation Portal με ανάγλυφα △ ○ × □ και ανοιχτή αψίδα USB-C που δεν χαλάει το καλώδιο!',
-        longDescription: 'Σχεδιασμένη αποκλειστικά από την 3DAXIS.gr σε εργοστασιακό PS5 Matte White στυλ με οργανικές καμπύλες, ανάγλυφα gaming σύμβολα (△ ○ × □) πάντα ορατά κάτω από την οθόνη και 4 πίσω diffuser γρίλιες. Η ανοιχτή 48mm αψίδα στο κέντρο επιτρέπει να κουμπώνετε ελεύθερα οποιοδήποτε καλώδιο USB-C (γνήσιο Sony ή 90°) και ακουστικά 3.5mm χωρίς να σφηνώνει ή να τραυματίζει ποτέ το βύσμα.',
+        name: '3DAXIS WaveDock — PS5 PlayStation Portal Stand (White & PS5 Blue)',
+        description: 'Αποκλειστικό σχέδιο 3DAXIS Original! Εργονομική βάση PS5 White & Blue για PlayStation Portal με ανάγλυφα △ ○ × □ και ανοιχτή αψίδα USB-C που δεν χαλάει το καλώδιο!',
+        longDescription: 'Σχεδιασμένη αποκλειστικά από την 3DAXIS.gr σε εργοστασιακό PS5 White & Electric Blue στυλ με οργανικές καμπύλες, ανάγλυφα gaming σύμβολα (△ ○ × □) πάντα ορατά κάτω από την οθόνη και 4 πίσω diffuser γρίλιες. Η ανοιχτή 48mm αψίδα στο κέντρο επιτρέπει να κουμπώνετε ελεύθερα οποιοδήποτε καλώδιο USB-C (γνήσιο Sony ή 90°) και ακουστικά 3.5mm χωρίς να σφηνώνει ή να τραυματίζει ποτέ το βύσμα.',
         features: [
-            '100% Αυθεντικό σχέδιο 3DAXIS Original σε εργοστασιακό PS5 Matte White',
+            '100% Αυθεντικό σχέδιο 3DAXIS Original σε εργοστασιακό PS5 White & Electric Blue',
             'Ανάγλυφα σύμβολα △ ○ × □ μπροστά — ορατά ακόμα και με το Portal πάνω στη βάση',
             'Ανοιχτή αψίδα USB-C & 3.5mm (48mm) — μηδενική καταπόνηση στο καλώδιο φόρτισης',
             'Σταθερή εργονομική κλίση 16° (χωράει Portal με ή χωρίς λεπτή θήκη)',
-            'Εκτύπωση υψηλής ακρίβειας στον Bambu Lab P1S'
+            'Εκτύπωση υψηλής ακρίβειας στον Bambu Lab P1S (διαθέσιμο και σε μονόχρωμο White ή PS5 Blue)'
         ],
         specs: {
-            'Υλικό': 'Matte White PLA (PS5 White)',
+            'Υλικό': 'Matte White & PS5 Blue PLA',
             'Συμβατότητα': 'PlayStation Portal (όλες οι εκδόσεις)',
             'Διαστάσεις': '15.6 × 9.9 × 8.9 cm',
             'Σχεδιασμός': '3DAXIS.gr Original'
         },
-        image: '/products/wavedock-portal/wavedock_hero.jpg',
+        image: '/products/wavedock-portal/wavedock_real_1.jpg',
         images: [
-            '/products/wavedock-portal/wavedock_hero.jpg',
-            '/products/wavedock-portal/wavedock_front.jpg',
-            '/products/wavedock-portal/wavedock_rear.jpg'
+            '/products/wavedock-portal/wavedock_real_1.jpg',
+            '/products/wavedock-portal/wavedock_real_2.jpg',
+            '/products/wavedock-portal/wavedock_real_3.jpg',
+            '/products/wavedock-portal/wavedock_hero.jpg'
         ],
         price: 18,
         category: 'functional',
