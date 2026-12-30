@@ -93,11 +93,12 @@ export const PRODUCTS: Product[] = [
             'Διαστάσεις': '~7.5 × 5.8 × 10.5 cm έκαστη',
             'Τοποθέτηση': 'Οθόνη, ράφι, γραφείο, PS5'
         },
-        image: '/products/gta6-ledge/gta6_hero.jpg',
+        image: '/products/gta6-ledge/gta6_real_1_duo.jpg',
         images: [
-            '/products/gta6-ledge/gta6_hero.jpg',
-            '/products/gta6-ledge/gta6_front.jpg',
-            '/products/gta6-ledge/gta6_closeup.jpg'
+            '/products/gta6-ledge/gta6_real_1_duo.jpg',
+            '/products/gta6-ledge/gta6_real_2_closeup.jpg',
+            '/products/gta6-ledge/gta6_real_3_ps5side.jpg',
+            '/products/gta6-ledge/gta6_real_4_back.jpg'
         ],
         price: 16,
         category: 'art',
