@@ -16,7 +16,37 @@ export type Product = {
 };
 
 export const PRODUCTS: Product[] = [
-    // ─── NEW YEAR 2027 & GAMING COLLECTION ───
+    // ─── VALENTINE'S 2027 & GAMING COLLECTION ───
+    {
+        id: 'custom-dual-name-valentine-2027',
+        name: '2-σε-1 Custom Ονόματα Ζευγαριού — 3D Optical Illusion (Άγιος Βαλεντίνος 2027)',
+        description: 'Το πιο εντυπωσιακό προσωποποιημένο δώρο Αγίου Βαλεντίνου! Από τη μία γωνία διαβάζεται το ένα όνομα και από την άλλη το δεύτερο — φτιάχνεται με τα ΔΙΚΑ σας ονόματα!',
+        longDescription: 'Ένα μαγικό 3D οπτικό γλυπτό που αλλάζει όνομα ανάλογα με τη γωνία που το κοιτάς! Από αριστερά διαβάζεται π.χ. «♥ ΓΙΑΝΝΗΣ ♥» και από δεξιά «ΜΑΝΤΑΛΕΝΑ». Φτιάχνεται 100% custom κατόπιν παραγγελίας με οποιαδήποτε 2 ελληνικά ή αγγλικά ονόματα θέλετε, σε πολυτελές Silk Gold PLA, Matte White ή PS5 Electric Blue στον Bambu Lab P1S. Στιβαρή στρογγυλεμένη βάση (~22.8 × 6.7 cm), ιδανικό για το σαλόνι, το γραφείο ή ως μοναδικό δώρο επετείου & Αγίου Βαλεντίνου 2027.',
+        features: [
+            '100% Προσωποποιημένο με οποιαδήποτε 2 ελληνικά ή αγγλικά ονόματα (με καρδιές ♥)',
+            'Οπτική ψευδαίσθηση 45° — 2 διαφορετικά ονόματα στο ίδιο 3D γλυπτό!',
+            'Επιλογή χρώματος: Silk Gold PLA, Matte White ή PS5 Electric Blue',
+            'Στιβαρή στρογγυλεμένη βάση (~22.8 cm πλάτος) — εκτύπωση Bambu Lab P1S',
+            'Άμεση κατασκευή & αποστολή Box Now / ACS σε 24–48 ώρες πανελλαδικά'
+        ],
+        specs: {
+            'Τύπος': 'Custom 2-σε-1 Optical Illusion (Ελληνικά/Αγγλικά)',
+            'Υλικό': 'Silk Gold / Matte White / Electric Blue PLA',
+            'Διαστάσεις': '~22.8 × 6.7 × 3.3 cm',
+            'Αποστολή': '24-48h Πανελλαδικά (Box Now & ACS)'
+        },
+        image: '/products/dual-name/dual_1_left.jpg',
+        images: [
+            '/products/dual-name/dual_1_left.jpg',
+            '/products/dual-name/dual_2_right.jpg',
+            '/products/dual-name/dual_3_hero.jpg'
+        ],
+        price: 16,
+        category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
     {
         id: 'happy-new-year-2027-gold',
         name: 'Χρυσό 3D "Happy New Year" Διακοσμητικό Τραπεζιού 2027 (Silk Gold)',
