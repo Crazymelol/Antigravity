@@ -230,10 +230,11 @@ export function MotionHero() {
                     {/* Opening Stadium Pill Window with real 3DAXIS 3D studio video */}
                     <div
                         ref={pillRef}
-                        className="relative rounded-full overflow-hidden bg-[#d8d8d6] shrink-0 shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
+                        className="relative isolate rounded-full overflow-hidden bg-[#d8d8d6] shrink-0 shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
                         style={{
                             width: 'min(calc(100vw - 40px), 3.45em)',
                             height: '1.72em',
+                            transform: 'translateZ(0)',
                         }}
                     >
                         <video
@@ -276,10 +277,7 @@ export function MotionHero() {
                 className="relative z-10 max-w-6xl w-full mx-auto px-5 md:px-10 pb-8 md:pb-12 flex flex-col md:flex-row md:items-end gap-5 md:gap-8"
             >
                 <p className="text-xs sm:text-sm text-[#3a3a3a] leading-relaxed max-w-xs">
-                    <span className="float-left text-3xl font-bold leading-none mr-1.5 mt-0.5 text-[#1d1d1d]">
-                        Α
-                    </span>
-                    υθεντικές 3D εκτυπώσεις υψηλής ακρίβειας στην Αθήνα. Βάσεις PS5, PlayStation Portal, PSVR2 &amp; custom σχέδια σε 24–48 ώρες.
+                    <span className="font-bold text-[#1d1d1d]">Αυθεντικές</span> 3D εκτυπώσεις υψηλής ακρίβειας στην Αθήνα. Βάσεις PS5, PlayStation Portal, PSVR2 &amp; custom σχέδια σε 24–48 ώρες.
                 </p>
 
                 <div

@@ -16,24 +16,19 @@ const FILTERS: { key: FilterKey; label: string }[] = [
     { key: 'pet', label: 'Pet Care' },
 ];
 
+const CURATED_ALL_IDS = new Set([
+    'wavedock-ps-portal-stand',
+    'ps5-champions-league-dual-stand',
+    'gta6-lucia-jason-ledge-sitters',
+    'aura-helical-led-lantern',
+    'bubble-led-tealight-holder',
+    'custom-fancy-pet-bowl',
+]);
+
 const GAMING_IDS = new Set([
     'wavedock-ps-portal-stand',
     'ps5-champions-league-dual-stand',
     'gta6-lucia-jason-ledge-sitters',
-    'minimal-headphones-stand',
-]);
-
-const HOLIDAY_IDS = new Set([
-    'happy-new-year-2027-gold',
-    'new-year-party-glasses-gold',
-    'silk-gold-holiday-bundle',
-    'stella-star-holiday-tray',
-    'meshed-angel-led-lantern',
-    'mini-tealight-lantern-gold',
-    'bubble-led-tealight-holder',
-    'japandi-reindeer-duo',
-    'minimalist-christmas-tree-trio',
-    'spiral-popup-christmas-tree',
 ]);
 
 const PRIORITY_ORDER = [
@@ -41,11 +36,8 @@ const PRIORITY_ORDER = [
     'ps5-champions-league-dual-stand',
     'gta6-lucia-jason-ledge-sitters',
     'aura-helical-led-lantern',
-    'minimal-headphones-stand',
-    'basketball-hoop-bin',
+    'bubble-led-tealight-holder',
     'custom-fancy-pet-bowl',
-    'elevated-custom-pet-bowl',
-    'dog-sponge-stand',
 ];
 
 function sortProductsForStore(items: Product[]): Product[] {
@@ -55,9 +47,7 @@ function sortProductsForStore(items: Product[]): Product[] {
         if (ia !== -1 && ib !== -1) return ia - ib;
         if (ia !== -1) return -1;
         if (ib !== -1) return 1;
-        const ha = HOLIDAY_IDS.has(a.id) ? 1 : 0;
-        const hb = HOLIDAY_IDS.has(b.id) ? 1 : 0;
-        return ha - hb;
+        return 0;
     });
 }
 
@@ -67,7 +57,7 @@ export default function Home() {
     const sortedAll = sortProductsForStore(PRODUCTS);
 
     const visibleProducts = sortedAll.filter((p) => {
-        if (activeFilter === 'all') return !HOLIDAY_IDS.has(p.id);
+        if (activeFilter === 'all') return CURATED_ALL_IDS.has(p.id);
         if (activeFilter === 'gaming') return GAMING_IDS.has(p.id);
         if (activeFilter === 'pet') return p.section === 'pet-care';
         if (activeFilter === 'decor') return p.section === '3d-printing' && !GAMING_IDS.has(p.id);
