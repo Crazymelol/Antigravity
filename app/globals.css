@@ -8,16 +8,17 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #09090b;
-  --primary: #2B6FA0;
-  --primary-light: #3d8bbf;
-  --accent: #F47D35;
-  --accent-light: #f99058;
-  --muted: #71717a;
-  --border: #e4e4e7;
-  --card: #000000;
-  --card-hover: #18181b;
+  color-scheme: dark;
+  --background: #05060b;
+  --foreground: #f4f4f6;
+  --primary: #2563eb;
+  --primary-light: #38bdf8;
+  --accent: #f97316;
+  --accent-light: #fb923c;
+  --muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.1);
+  --card: #0b0e18;
+  --card-hover: #111626;
 }
 
 * {
@@ -27,6 +28,7 @@
 html {
   scroll-behavior: smooth;
   font-family: 'Inter', sans-serif;
+  background-color: var(--background);
 }
 
 body {
@@ -34,6 +36,20 @@ body {
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible focus indicator */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+/* Subtle 2027 precision blueprint grid */
+.bg-grid-2027 {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 /* Custom scrollbar */
@@ -44,11 +60,11 @@ body {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: #1e293b;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+  background: #38bdf8;
 }
 
 /* Range input styling */
@@ -61,7 +77,7 @@ input[type='range'] {
 }
 
 input[type='range']::-webkit-slider-track {
-  background: #27272a;
+  background: #1e293b;
   height: 4px;
   border-radius: 2px;
 }
@@ -74,40 +90,60 @@ input[type='range']::-webkit-slider-thumb {
   height: 18px;
   width: 18px;
   margin-top: -7px;
-  box-shadow: 0 0 8px rgba(244, 125, 53, 0.5);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
   transition: box-shadow 0.2s ease;
 }
 
 input[type='range']::-webkit-slider-thumb:hover {
-  box-shadow: 0 0 14px rgba(244, 125, 53, 0.8);
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.85);
 }
 
-/* Glass effect */
-.glass {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* 2027 Glass & Container-Aware Card */
+.glass-2027 {
+  background: rgba(11, 14, 24, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-/* New Year 2027 Midnight & Champagne Gold accents (reduced-motion safe) */
-@keyframes goldFloat {
-  0%, 100% {
-    transform: translateY(0px);
-    opacity: 0.55;
-  }
-  50% {
-    transform: translateY(-10px);
-    opacity: 0.9;
-  }
-}
-
-.nye-gold-orb {
-  opacity: 0.55;
+.card-2027 {
+  container-type: inline-size;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .nye-gold-orb {
-    animation: goldFloat 6s ease-in-out infinite;
+  .card-2027:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-2027:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+}
+
+/* Ambient 2027 Electric Blue glow (opt-in motion only) */
+@keyframes pulseGlow2027 {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.78;
+  }
+}
+
+.orb-2027 {
+  opacity: 0.48;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orb-2027 {
+    animation: pulseGlow2027 8s ease-in-out infinite;
   }
 }
