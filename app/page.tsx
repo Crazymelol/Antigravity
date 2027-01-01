@@ -17,11 +17,11 @@ const FILTERS: { key: FilterKey; label: string }[] = [
 ];
 
 const CURATED_ALL_IDS = new Set([
-    'custom-dual-name-valentine-2027',
     'wavedock-ps-portal-stand',
     'ps5-champions-league-dual-stand',
     'gta6-lucia-jason-ledge-sitters',
     'aura-helical-led-lantern',
+    'bubble-led-tealight-holder',
     'custom-fancy-pet-bowl',
 ]);
 
@@ -32,11 +32,11 @@ const GAMING_IDS = new Set([
 ]);
 
 const PRIORITY_ORDER = [
-    'custom-dual-name-valentine-2027',
     'wavedock-ps-portal-stand',
     'ps5-champions-league-dual-stand',
     'gta6-lucia-jason-ledge-sitters',
     'aura-helical-led-lantern',
+    'bubble-led-tealight-holder',
     'custom-fancy-pet-bowl',
 ];
 
