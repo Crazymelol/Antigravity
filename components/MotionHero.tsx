@@ -239,8 +239,8 @@ export function MotionHero() {
                     >
                         <video
                             ref={videoRef}
-                            src="/hero_3daxis_loop.mp4"
-                            poster="/hero_3daxis_poster.jpg"
+                            src="/hero_3daxis_loop.mp4?v=ball"
+                            poster="/hero_3daxis_poster.jpg?v=ball"
                             autoPlay
                             loop
                             muted
