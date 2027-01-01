@@ -8,17 +8,17 @@
 }
 
 :root {
-  color-scheme: dark;
-  --background: #05060b;
-  --foreground: #f4f4f6;
-  --primary: #2563eb;
-  --primary-light: #38bdf8;
-  --accent: #f97316;
-  --accent-light: #fb923c;
-  --muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.1);
-  --card: #0b0e18;
-  --card-hover: #111626;
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f5f5f7;
+  --foreground: #111113;
+  --primary: #111113;
+  --primary-light: #0066cc;
+  --accent: #f47d35;
+  --muted: #6e6e73;
+  --border: #e5e5ea;
+  --card: #f5f5f7;
+  --card-hover: #ebebef;
 }
 
 * {
@@ -27,7 +27,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--background);
 }
 
@@ -40,31 +40,23 @@ body {
 
 /* Accessible focus indicator */
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid var(--primary-light);
+  outline: 2px solid #0066cc;
   outline-offset: 2px;
 }
 
-/* Subtle 2027 precision blueprint grid */
-.bg-grid-2027 {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Custom scrollbar */
+/* Clean minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: #ffffff;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #d2d2d7;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+  background: #86868b;
 }
 
 /* Range input styling */
@@ -77,7 +69,7 @@ input[type='range'] {
 }
 
 input[type='range']::-webkit-slider-track {
-  background: #1e293b;
+  background: #d2d2d7;
   height: 4px;
   border-radius: 2px;
 }
@@ -85,65 +77,36 @@ input[type='range']::-webkit-slider-track {
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  background: var(--accent);
+  background: #111113;
   border-radius: 50%;
   height: 18px;
   width: 18px;
   margin-top: -7px;
-  box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
-  transition: box-shadow 0.2s ease;
+  transition: transform 0.15s ease;
 }
 
 input[type='range']::-webkit-slider-thumb:hover {
-  box-shadow: 0 0 16px rgba(249, 115, 22, 0.85);
+  transform: scale(1.1);
 }
 
-/* 2027 Glass & Container-Aware Card */
-.glass-2027 {
-  background: rgba(11, 14, 24, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.card-2027 {
+/* Apple / Bambu Lab Store minimal product card */
+.store-card {
   container-type: inline-size;
-  background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  background: #ffffff;
+  border: 1px solid #e5e5ea;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .card-2027:hover {
-    transform: translateY(-4px);
-    border-color: rgba(56, 189, 248, 0.45);
+  .store-card:hover {
+    transform: translateY(-2px);
+    border-color: #d2d2d7;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-2027:hover {
-    border-color: rgba(56, 189, 248, 0.45);
-  }
-}
-
-/* Ambient 2027 Electric Blue glow (opt-in motion only) */
-@keyframes pulseGlow2027 {
-  0%, 100% {
-    transform: translateY(0px);
-    opacity: 0.48;
-  }
-  50% {
-    transform: translateY(-10px);
-    opacity: 0.78;
-  }
-}
-
-.orb-2027 {
-  opacity: 0.48;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .orb-2027 {
-    animation: pulseGlow2027 8s ease-in-out infinite;
+  .store-card:hover {
+    border-color: #86868b;
   }
 }

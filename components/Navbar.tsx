@@ -4,10 +4,9 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const NAV_LINKS = [
-    { href: '/', label: 'Αρχική' },
+    { href: '/', label: 'Κατάστημα' },
     { href: '/products/3d-printing', label: '3D Εκτυπώσεις' },
     { href: '/products/pet-care', label: 'Pet Care' },
     { href: '/calculator', label: 'Υπολογιστής' },
@@ -31,23 +30,19 @@ export function Navbar() {
     const pathname = usePathname();
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 bg-[#05060b]/85 backdrop-blur-xl border-b border-white/10 shadow-lg text-white">
+        <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#e5e5ea] text-[#111113]">
             <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
                 {/* Brand */}
-                <Link href="/" className="flex items-center gap-3 group">
+                <Link href="/" className="flex items-center gap-2.5 group">
                     <img
                         src="/logo.jpg"
                         alt="3DAXIS"
-                        width={36}
-                        height={36}
-                        className="h-9 w-9 object-cover rounded-lg shadow-sm ring-1 ring-sky-400/40"
+                        width={34}
+                        height={34}
+                        className="h-8 w-8 object-cover rounded-lg border border-zinc-200"
                     />
-                    <span className="font-black text-lg tracking-tight text-white group-hover:text-sky-300 transition-colors">
-                        3DAXIS<span className="text-sky-400">.gr</span>
-                    </span>
-                    <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-widest uppercase bg-blue-500/15 text-sky-300 border border-sky-400/30">
-                        <span className="w-1.5 h-1.5 rounded-full bg-sky-400" aria-hidden="true" />
-                        2027
+                    <span className="font-black text-lg tracking-tight text-[#111113]">
+                        3DAXIS<span className="text-[#0066cc]">.gr</span>
                     </span>
                 </Link>
 
@@ -60,10 +55,10 @@ export function Navbar() {
                                 key={link.href}
                                 href={link.href}
                                 aria-current={isActive ? 'page' : undefined}
-                                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                                className={`px-3.5 py-2 rounded-full text-sm transition-colors ${
                                     isActive
-                                        ? 'bg-blue-500/20 text-sky-300 font-bold border border-sky-400/30'
-                                        : 'text-slate-300 hover:text-white hover:bg-white/10'
+                                        ? 'bg-[#f5f5f7] text-[#111113] font-semibold'
+                                        : 'text-[#6e6e73] hover:text-[#111113] hover:bg-[#f5f5f7]/70 font-medium'
                                 }`}
                             >
                                 {link.label}
@@ -71,14 +66,13 @@ export function Navbar() {
                         );
                     })}
 
-                    {/* Social quick links */}
-                    <div className="flex items-center gap-1 ml-2 border-l border-white/10 pl-3">
+                    <div className="flex items-center gap-1 ml-2 pl-3 border-l border-[#e5e5ea]">
                         <a
                             href="https://www.instagram.com/3daxis.gr/"
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Instagram @3daxis.gr"
-                            className="p-2 text-slate-300 hover:text-sky-300 hover:bg-white/10 rounded-lg transition-colors"
+                            className="p-2 text-[#6e6e73] hover:text-[#111113] rounded-full hover:bg-[#f5f5f7] transition-colors"
                         >
                             <InstagramIcon />
                         </a>
@@ -87,7 +81,7 @@ export function Navbar() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="TikTok @3daxis.gr3"
-                            className="p-2 text-slate-300 hover:text-sky-300 hover:bg-white/10 rounded-lg transition-colors"
+                            className="p-2 text-[#6e6e73] hover:text-[#111113] rounded-full hover:bg-[#f5f5f7] transition-colors"
                         >
                             <TikTokIcon />
                         </a>
@@ -95,7 +89,7 @@ export function Navbar() {
 
                     <Link
                         href="/contact"
-                        className="ml-3 px-4 py-2 bg-gradient-to-r from-blue-600 to-sky-500 text-white text-sm font-bold rounded-lg hover:from-blue-500 hover:to-sky-400 transition-colors shadow-lg shadow-blue-600/25"
+                        className="ml-3 px-4 py-2 bg-[#111113] text-white text-sm font-semibold rounded-full hover:bg-[#2c2c30] transition-colors"
                     >
                         Ζήτα Προσφορά
                     </Link>
@@ -103,7 +97,7 @@ export function Navbar() {
 
                 {/* Mobile hamburger */}
                 <button
-                    className="md:hidden p-2 text-slate-200 hover:text-sky-300 transition-colors rounded-lg"
+                    className="md:hidden p-2 text-[#111113] rounded-lg hover:bg-[#f5f5f7]"
                     onClick={() => setOpen(!open)}
                     aria-label="Εναλλαγή μενού"
                     aria-expanded={open}
@@ -113,64 +107,57 @@ export function Navbar() {
             </div>
 
             {/* Mobile menu */}
-            <AnimatePresence>
-                {open && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden overflow-hidden border-t border-white/10 bg-[#080b14]"
-                    >
-                        <nav className="flex flex-col p-4 gap-1" aria-label="Κινητή πλοήγηση">
-                            {NAV_LINKS.map((link) => {
-                                const isActive = pathname === link.href;
-                                return (
-                                    <Link
-                                        key={link.href}
-                                        href={link.href}
-                                        onClick={() => setOpen(false)}
-                                        aria-current={isActive ? 'page' : undefined}
-                                        className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                                            isActive
-                                                ? 'bg-blue-500/20 text-sky-300 font-bold border border-sky-400/30'
-                                                : 'text-slate-200 hover:text-white hover:bg-white/10'
-                                        }`}
-                                    >
-                                        {link.label}
-                                    </Link>
-                                );
-                            })}
-
-                            <div className="flex items-center gap-2 pt-3 mt-2 border-t border-white/10">
-                                <a
-                                    href="https://www.instagram.com/3daxis.gr/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-white/10 text-white rounded-lg text-sm font-bold hover:bg-white/15"
+            {open && (
+                <div className="md:hidden border-t border-[#e5e5ea] bg-white">
+                    <nav className="flex flex-col p-4 gap-1" aria-label="Κινητή πλοήγηση">
+                        {NAV_LINKS.map((link) => {
+                            const isActive = pathname === link.href;
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    onClick={() => setOpen(false)}
+                                    aria-current={isActive ? 'page' : undefined}
+                                    className={`px-4 py-3 rounded-xl text-sm transition-colors ${
+                                        isActive
+                                            ? 'bg-[#f5f5f7] text-[#111113] font-bold'
+                                            : 'text-[#6e6e73] hover:text-[#111113] hover:bg-[#f5f5f7]'
+                                    }`}
                                 >
-                                    <InstagramIcon /> Instagram
-                                </a>
-                                <a
-                                    href="https://www.tiktok.com/@3daxis.gr3"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-white/10 text-white rounded-lg text-sm font-bold hover:bg-white/15"
-                                >
-                                    <TikTokIcon /> TikTok
-                                </a>
-                            </div>
+                                    {link.label}
+                                </Link>
+                            );
+                        })}
 
-                            <Link
-                                href="/contact"
-                                onClick={() => setOpen(false)}
-                                className="mt-2 px-4 py-3 bg-gradient-to-r from-blue-600 to-sky-500 text-white text-sm font-bold rounded-lg text-center hover:from-blue-500 hover:to-sky-400 transition-colors shadow-md"
+                        <div className="flex items-center gap-2 pt-3 mt-2 border-t border-[#e5e5ea]">
+                            <a
+                                href="https://www.instagram.com/3daxis.gr/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-[#f5f5f7] text-[#111113] rounded-xl text-sm font-semibold"
                             >
-                                Ζήτα Προσφορά
-                            </Link>
-                        </nav>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                                <InstagramIcon /> Instagram
+                            </a>
+                            <a
+                                href="https://www.tiktok.com/@3daxis.gr3"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-[#f5f5f7] text-[#111113] rounded-xl text-sm font-semibold"
+                            >
+                                <TikTokIcon /> TikTok
+                            </a>
+                        </div>
+
+                        <Link
+                            href="/contact"
+                            onClick={() => setOpen(false)}
+                            className="mt-2 px-4 py-3 bg-[#111113] text-white text-sm font-semibold rounded-xl text-center"
+                        >
+                            Ζήτα Προσφορά
+                        </Link>
+                    </nav>
+                </div>
+            )}
         </header>
     );
 }
