@@ -16,6 +16,41 @@ export type Product = {
 };
 
 export const PRODUCTS: Product[] = [
+    // ─── B2B CAFÉ & COFFEE BAR WALL ART COLLECTION ───
+    {
+        id: 'coffee-wall-art-6pack',
+        name: 'Minimal 3D Coffee Wall Art για Καφετέριες (6 Σχέδια • 1-Piece)',
+        description: 'Αρχιτεκτονικά 3D διακοσμητικά τοίχου (4mm relief, ΟΧΙ αυτοκόλλητο) για καφετέριες & coffee bars. 1 ενιαίο κομμάτι — κολλάει σε 10" με ταινία διπλής όψης! Από €6–€10/τεμ. ή €39 όλο το 6-Pack (+ custom logo).',
+        longDescription: 'Αναβαθμίστε άμεσα τον τοίχο της καφετέριας, του espresso bar ή του takeaway spot σας χωρίς τρυπήματα, βίδες ή συνεργείο! Κάθε σχέδιο της συλλογής 3DAXIS Coffee Wall Art είναι 100% ενιαίο 1-piece σε πάχος 4mm Matte Black, Matte White ή Silk Gold PLA ώστε να δημιουργεί εντυπωσιακή 3D σκιά στον τοίχο και να τοποθετείται από οποιονδήποτε υπάλληλο σε 10 δευτερόλεπτα με ταινία διπλής όψης. Διαθέσιμα 6 bestseller σχέδια (€6–€10 μεμονωμένα ή €39 όλο το 6-Pack): One-Line Espresso Heart (€7), Italian Moka Pot (€8), Coffee Bar Script (€6), But First Coffee (€9), ESPRESSO COFFEE BAR Emblem (€10) και Classic Coffee Bean (€8). Αναλαμβάνουμε και custom 3D κατασκευή του δικού σας logo!',
+        features: [
+            '100% ενιαία 1-piece κατασκευή (μηδέν χαλαρά κομμάτια) — κολλάει σε 10" με 3M/Nano διπλής όψης',
+            'Πραγματικό 3D ανάγλυφο πάχους 4mm (ΟΧΙ φθηνό αυτοκόλλητο βινυλίου)',
+            '6 bestseller σχέδια: €6–€10 το τεμάχιο ή €39 όλο το 6-Pack Café Bundle',
+            'Διαθέσιμο σε Μαύρο Ματ, Λευκό Ματ ή Χρυσό — + δυνατότητα custom 3D logo της επιχείρησής σας'
+        ],
+        specs: {
+            'Τιμή Τεμαχίου': '€6 – €10',
+            'Τιμή 6-Pack': '€39 (6 σχέδια)',
+            'Πάχος / Μέγεθος': '4mm relief • ~23 cm',
+            'Τοποθέτηση': 'Ταινία διπλής όψης (10")',
+            'Αποστολή': '2–3 μέρες Πανελλαδικά'
+        },
+        image: '/products/coffee-wall-art/00_3DAXIS_Coffee_6Pack_Gallery.jpg',
+        images: [
+            '/products/coffee-wall-art/00_3DAXIS_Coffee_6Pack_Gallery.jpg',
+            '/products/coffee-wall-art/01_OneLine_Espresso_Heart_cafe.jpg',
+            '/products/coffee-wall-art/02_OneLine_Moka_Pot_Aroma_cafe.jpg',
+            '/products/coffee-wall-art/03_Script_Coffee_Bar_cafe.jpg',
+            '/products/coffee-wall-art/04_Script_But_First_Coffee_cafe.jpg',
+            '/products/coffee-wall-art/05_Emblem_Espresso_Bar_cafe.jpg',
+            '/products/coffee-wall-art/06_Iconic_Coffee_Bean_cafe.jpg'
+        ],
+        price: 6,
+        category: 'art',
+        section: '3d-printing',
+        isNew: true,
+        isBestSeller: true
+    },
     // ─── NEW YEAR 2027 & GAMING COLLECTION ───
     {
         id: 'happy-new-year-2027-gold',
